@@ -96,5 +96,21 @@ properties, and that every dice and ticket word is reached equally often;
 text, grouped addresses, Stackbit grids, Compact SeedQR payloads) and that the
 keyboards reach every character.
 
+Two more tests press the buttons of the whole app. `tests/replay_flows.py` walks
+each flow from boot — a seed from every source, both ways to restore, checksum
+completion, passphrase, account keys, addresses and backup — and compares every
+screen with `tests/flows/*.txt`, and the words, keys, addresses and QR payloads
+with `tools/origo_verify.py`. It checks what a screen says, not its pixels.
+`tests/replay_random.py` follows those flows to a random point and then presses
+random keys, which finds crashes in the sanitizer build.
+
+When a change to a screen is meant, rewrite the expected files, read the diff
+and commit it with the change:
+
+```sh
+python3 tests/replay_flows.py build-host/origo-screens --update
+git diff tests/flows
+```
+
 The simulator is for development with published test vectors. Do not enter a
 real mnemonic, passphrase or rolls on a network-connected PC.

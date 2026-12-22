@@ -1,0 +1,51 @@
+start tn3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s10n4s
+3ns   Wallet @73c5da0a | Extended public key | Derivation | [Addresses]
+s     Addresses | < | [Receive] | Change | Find by ending
+s     m/84'/0'/0'/0 | < | [ 0 bc1qcr8te4...306fyu] |  1 bc1qnjg0jd...erkf9g |  2 bc1qp59yck...gvuz8z
+s     m/84'/0'/0'/0/0 | [<] | sun | QR code and address | bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu
+4ns   m/84'/0'/0'/0 | < |  2 bc1qp59yck...gvuz8z |  3 bc1qgl5vlg...yk3cn3 | [ 4 bc1qm97vqz...rgr04n]
+s     m/84'/0'/0'/0/4 | [<] | sun | QR code and address | bc1qm97vqzgj934vnaq9s53ynkyf9dgr05rargr04n
+46ns  m/84'/0'/0'/0 | < | 48 bc1qzedul0...uru002 | 49 bc1q6375y5...s5g6w3 | [Go to index]
+7ns   Go to index | - | [9]
+s     Go to index | 9 | [9]
+s     Go to index | 99 | [9]
+s     Go to index | 999 | [9]
+s     Go to index | 9999 | [OK]
+s     m/84'/0'/0'/0/9999 | [<] | sun | QR code and address | bc1qhr6g4qhtaqlu8jvfex80gexwmxca2p65ujuwt8
+ns    m/84'/0'/0'/0 | [<] | 48 bc1qzedul0...uru002 | 49 bc1q6375y5...s5g6w3 | Go to index
+s     Wallet @73c5da0a | Extended public key | Derivation | [Addresses]
+ns    Addresses | < | Receive | [Change] | Find by ending
+s     m/84'/0'/0'/1 | < | [ 0 bc1q8c6fsh...pcp6el] |  1 bc1qggnasd...6gv5rf |  2 bc1qn8alfh...q3h3uf
+s     m/84'/0'/0'/1/0 | [<] | sun | QR code and address | bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el
+51ns  m/84'/0'/0'/1 | [<] | 48 bc1q73d4ua...3z7um4 | 49 bc1q24ayfs...snmj25 | Go to index
+5ns   Wallet @73c5da0a | Backup | Extended public key | [Derivation]
+ns    Derivation | < | Passphrase: none | [Type: Native SegWit] | Account: 0
+ns    Type | < | Native SegWit (BIP84) | [Taproot (BIP86)] | Nested SegWit (BIP49)
+nns   Derivation | [<] | Passphrase: none | Type: Taproot | Account: 0
+ns    Wallet @73c5da0a | Extended public key | Derivation | [Addresses]
+s     Addresses | < | [Receive] | Change | Find by ending
+s     m/86'/0'/0'/0 | < | [ 0 bc1p5cyxnu...kedrcr] |  1 bc1p4qhjn9...9fqzwh |  2 bc1p0d0rhy...9khxz8
+s     m/86'/0'/0'/0/0 | [<] | sun | QR code | bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr
+n     m/86'/0'/0'/0/0 | < | bc1p5cyxnuxmeuwuvkwf | em96lqzszd02n6xdcjrs | 20cac6yqjjwudpxqkedr | 1/2
+n     m/86'/0'/0'/0/0 | < | cr | 2/2
+s     m/86'/0'/0'/0/0 | [<] | bc1p5cyxnuxmeuwuvkwf | em96lqzszd02n6xdcjrs | 20cac6yqjjwudpxqkedr | 1/2
+51ns  m/86'/0'/0'/0 | [<] | 48 bc1pgms43j...8am6rf | 49 bc1p7eewqh...39rqnk | Go to index
+5ns   Wallet @73c5da0a | Backup | Extended public key | [Derivation]
+ns    Derivation | < | Passphrase: none | [Type: Taproot] | Account: 0
+ns    Type | < | Native SegWit (BIP84) | Taproot (BIP86) | [Nested SegWit (BIP49)]
+nns   Derivation | [<] | Passphrase: none | Type: Nested SegWit | Account: 0
+ns    Wallet @73c5da0a | Extended public key | Derivation | [Addresses]
+s     Addresses | < | [Receive] | Change | Find by ending
+s     m/49'/0'/0'/0 | < | [ 0 37VucYS...cbShgf] |  1 3LtMnn8...E2pNKS |  2 3B4cvWG...f7oaia
+s     m/49'/0'/0'/0/0 | [<] | sun | QR code and address | 37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf
+51ns  m/49'/0'/0'/0 | [<] | 48 3La5fHA...Ehwy4E | 49 3Lcx2wv...rf3P7p | Go to index
+5ns   Wallet @73c5da0a | Backup | Extended public key | [Derivation]
+ns    Derivation | < | Passphrase: none | [Type: Nested SegWit] | Account: 0
+ns    Type | < | Taproot (BIP86) | Nested SegWit (BIP49) | [Legacy (BIP44)]
+nns   Derivation | [<] | Passphrase: none | Type: Legacy | Account: 0
+ns    Wallet @73c5da0a | Extended public key | Derivation | [Addresses]
+s     Addresses | < | [Receive] | Change | Find by ending
+s     m/44'/0'/0'/0 | < | [ 0 1LqBGSK...YWeabA] |  1 1Ak8Pff...pzJvQP |  2 1MNF5RS...EsVsNb
+s     m/44'/0'/0'/0/0 | [<] | sun | QR code and address | 1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA
+51ns  m/44'/0'/0'/0 | [<] | 48 1Pu6w8W...K1qxDq | 49 1QDSFZX...RV1w9Y | Go to index
+      Wallet @73c5da0a | Extended public key | Derivation | [Addresses]

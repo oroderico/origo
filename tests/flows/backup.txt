@@ -1,0 +1,61 @@
+start tn3s23ns5nsnsns8ns4nsns5ns5ns6ns5nss9nsns8nsns8nss4ns5ns8nsns8ns5ns9ns6ns7ns3ns23ns5nsnsns8ns4nsns5ns5ns6ns5nss9n4s
+s     Wallet @b8688df1 | [Backup] | Extended public key | Derivation
+s     Backup | < | [Words] | Numbers | Stackbit 1248
+n     BIP39 words | < | 01. legal | 02. winner | 03. thank | 04. year | 1/3
+n     BIP39 words | < | 05. wave | 06. sausage | 07. worth | 08. useful | 2/3
+n     BIP39 words | < | 09. legal | 10. winner | 11. thank | 12. yellow | 3/3
+s     BIP39 words | [<] | 01. legal | 02. winner | 03. thank | 04. year | 1/3
+ns    Backup | < | Words | [Numbers] | Stackbit 1248
+n     BIP39 word numbers | < | 01. 1020 | 02. 2016 | 03. 1791 | 04. 2040 | 1/3
+n     BIP39 word numbers | < | 05. 1984 | 06. 1534 | 07. 2032 | 08. 1920 | 2/3
+n     BIP39 word numbers | < | 09. 1020 | 10. 2016 | 11. 1791 | 12. 2041 | 3/3
+s     BIP39 word numbers | [<] | 01. 1020 | 02. 2016 | 03. 1791 | 04. 2040 | 1/3
+ns    Backup | < | Words | Numbers | [Stackbit 1248]
+s     Stackbit 1248 | < | [Simple grid] | Physical layout
+n     Stackbit 1248 | < | 1020 | legal | 1/12
+n     Stackbit 1248 | < | 2016 | winner | 2/12
+n     Stackbit 1248 | < | 1791 | thank | 3/12
+n     Stackbit 1248 | < | 2040 | year | 4/12
+n     Stackbit 1248 | < | 1984 | wave | 5/12
+n     Stackbit 1248 | < | 1534 | sausage | 6/12
+n     Stackbit 1248 | < | 2032 | worth | 7/12
+n     Stackbit 1248 | < | 1920 | useful | 8/12
+n     Stackbit 1248 | < | 1020 | legal | 9/12
+n     Stackbit 1248 | < | 2016 | winner | 10/12
+n     Stackbit 1248 | < | 1791 | thank | 11/12
+n     Stackbit 1248 | < | 2041 | yellow | 12/12
+s     Stackbit 1248 | [<] | 1020 | legal | 1/12
+s     Backup | < | Words | Numbers | [Stackbit 1248]
+ns    Stackbit 1248 | < | Simple grid | [Physical layout]
+n     Stackbit 1248 | < | 1020 | legal | 1/12
+n     Stackbit 1248 | < | 2016 | winner | 2/12
+n     Stackbit 1248 | < | 1791 | thank | 3/12
+n     Stackbit 1248 | < | 2040 | year | 4/12
+n     Stackbit 1248 | < | 1984 | wave | 5/12
+n     Stackbit 1248 | < | 1534 | sausage | 6/12
+n     Stackbit 1248 | < | 2032 | worth | 7/12
+n     Stackbit 1248 | < | 1920 | useful | 8/12
+n     Stackbit 1248 | < | 1020 | legal | 9/12
+n     Stackbit 1248 | < | 2016 | winner | 10/12
+n     Stackbit 1248 | < | 1791 | thank | 11/12
+n     Stackbit 1248 | < | 2041 | yellow | 12/12
+s     Stackbit 1248 | [<] | 1020 | legal | 1/12
+ns    Backup | < | Numbers | Stackbit 1248 | [Compact SeedQR]
+n     Compact SeedQR | [<] | Encodes your ENTIRE seed | A photo = total loss of funds | ok
+s     Compact SeedQR | < | Encodes your ENTIRE seed | A photo = total loss of funds | [ok]
+n     Compact SeedQR | [<] | sun | QR code | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR map | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR region 1 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR region 2 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR region 3 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR region 4 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR region 5 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR region 6 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR region 7 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR region 8 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | [<] | sun | QR region 9 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+n     Compact SeedQR | < | [sun] | QR region 9 | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+s     Compact SeedQR | [<] | sun | QR code | bytes 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+ns    Backup | [<] | Numbers | Stackbit 1248 | Compact SeedQR
+5ns   Wallet @b8688df1 | Addresses | Settings | [Erase and restart]
+      restart

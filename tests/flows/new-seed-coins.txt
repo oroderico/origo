@@ -1,0 +1,177 @@
+t     splash
+s     Origo | [New Seed] | Restore Seed | Settings
+s     New Seed | < | [From entropy] | Complete checksum
+nns   Entropy source | < | D6 dice | D20 dice | [Coin flips]
+s     Seed length | < | [12 words] | 24 words
+s     Coin flips | < | 128 flips needed | Heads 1, tails 0 | [ok]
+p     Word 1/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 0/128
+n     Word 1/11, flip 2/11 | Heads (up)   Tails (down) | 1 | BOTH undoes the last flip | 1/128
+n     Word 1/11, flip 3/11 | Heads (up)   Tails (down) | 10 | BOTH undoes the last flip | 2/128
+p     Word 1/11, flip 4/11 | Heads (up)   Tails (down) | 100 | BOTH undoes the last flip | 3/128
+n     Word 1/11, flip 5/11 | Heads (up)   Tails (down) | 1001 | BOTH undoes the last flip | 4/128
+s     Word 1/11, flip 6/11 | Heads (up)   Tails (down) | 10010 | BOTH undoes the last flip | 5/128
+p     Word 1/11, flip 5/11 | Heads (up)   Tails (down) | 1001 | BOTH undoes the last flip | 4/128
+p     Word 1/11, flip 6/11 | Heads (up)   Tails (down) | 10011 | BOTH undoes the last flip | 5/128
+p     Word 1/11, flip 7/11 | Heads (up)   Tails (down) | 100111 | BOTH undoes the last flip | 6/128
+n     Word 1/11, flip 8/11 | Heads (up)   Tails (down) | 1001111 | BOTH undoes the last flip | 7/128
+p     Word 1/11, flip 9/11 | Heads (up)   Tails (down) | 10011110 | BOTH undoes the last flip | 8/128
+n     Word 1/11, flip 10/11 | Heads (up)   Tails (down) | 100111101 | BOTH undoes the last flip | 9/128
+n     Word 1/11, flip 11/11 | Heads (up)   Tails (down) | 1001111010 | BOTH undoes the last flip | 10/128
+s     Word 1/11 | < | 10011110100 | 1269  ozone | [ok]
+n     Word 2/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 11/128
+p     Word 2/11, flip 2/11 | Heads (up)   Tails (down) | 0 | BOTH undoes the last flip | 12/128
+n     Word 2/11, flip 3/11 | Heads (up)   Tails (down) | 01 | BOTH undoes the last flip | 13/128
+n     Word 2/11, flip 4/11 | Heads (up)   Tails (down) | 010 | BOTH undoes the last flip | 14/128
+n     Word 2/11, flip 5/11 | Heads (up)   Tails (down) | 0100 | BOTH undoes the last flip | 15/128
+n     Word 2/11, flip 6/11 | Heads (up)   Tails (down) | 01000 | BOTH undoes the last flip | 16/128
+p     Word 2/11, flip 7/11 | Heads (up)   Tails (down) | 010000 | BOTH undoes the last flip | 17/128
+n     Word 2/11, flip 8/11 | Heads (up)   Tails (down) | 0100001 | BOTH undoes the last flip | 18/128
+p     Word 2/11, flip 9/11 | Heads (up)   Tails (down) | 01000010 | BOTH undoes the last flip | 19/128
+p     Word 2/11, flip 10/11 | Heads (up)   Tails (down) | 010000101 | BOTH undoes the last flip | 20/128
+p     Word 2/11, flip 11/11 | Heads (up)   Tails (down) | 0100001011 | BOTH undoes the last flip | 21/128
+s     Word 2/11 | < | 01000010111 | 0536  drill | [ok]
+n     Word 3/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 22/128
+p     Word 3/11, flip 2/11 | Heads (up)   Tails (down) | 0 | BOTH undoes the last flip | 23/128
+p     Word 3/11, flip 3/11 | Heads (up)   Tails (down) | 01 | BOTH undoes the last flip | 24/128
+n     Word 3/11, flip 4/11 | Heads (up)   Tails (down) | 011 | BOTH undoes the last flip | 25/128
+n     Word 3/11, flip 5/11 | Heads (up)   Tails (down) | 0110 | BOTH undoes the last flip | 26/128
+p     Word 3/11, flip 6/11 | Heads (up)   Tails (down) | 01100 | BOTH undoes the last flip | 27/128
+n     Word 3/11, flip 7/11 | Heads (up)   Tails (down) | 011001 | BOTH undoes the last flip | 28/128
+p     Word 3/11, flip 8/11 | Heads (up)   Tails (down) | 0110010 | BOTH undoes the last flip | 29/128
+n     Word 3/11, flip 9/11 | Heads (up)   Tails (down) | 01100101 | BOTH undoes the last flip | 30/128
+p     Word 3/11, flip 10/11 | Heads (up)   Tails (down) | 011001010 | BOTH undoes the last flip | 31/128
+n     Word 3/11, flip 11/11 | Heads (up)   Tails (down) | 0110010101 | BOTH undoes the last flip | 32/128
+s     Word 3/11 | < | 01100101010 | 0811  grab | [ok]
+n     Word 4/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 33/128
+p     Word 4/11, flip 2/11 | Heads (up)   Tails (down) | 0 | BOTH undoes the last flip | 34/128
+n     Word 4/11, flip 3/11 | Heads (up)   Tails (down) | 01 | BOTH undoes the last flip | 35/128
+p     Word 4/11, flip 4/11 | Heads (up)   Tails (down) | 010 | BOTH undoes the last flip | 36/128
+n     Word 4/11, flip 5/11 | Heads (up)   Tails (down) | 0101 | BOTH undoes the last flip | 37/128
+p     Word 4/11, flip 6/11 | Heads (up)   Tails (down) | 01010 | BOTH undoes the last flip | 38/128
+n     Word 4/11, flip 7/11 | Heads (up)   Tails (down) | 010101 | BOTH undoes the last flip | 39/128
+p     Word 4/11, flip 8/11 | Heads (up)   Tails (down) | 0101010 | BOTH undoes the last flip | 40/128
+p     Word 4/11, flip 9/11 | Heads (up)   Tails (down) | 01010101 | BOTH undoes the last flip | 41/128
+n     Word 4/11, flip 10/11 | Heads (up)   Tails (down) | 010101011 | BOTH undoes the last flip | 42/128
+p     Word 4/11, flip 11/11 | Heads (up)   Tails (down) | 0101010110 | BOTH undoes the last flip | 43/128
+s     Word 4/11 | < | 01010101101 | 0686  fiber | [ok]
+n     Word 5/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 44/128
+n     Word 5/11, flip 2/11 | Heads (up)   Tails (down) | 0 | BOTH undoes the last flip | 45/128
+p     Word 5/11, flip 3/11 | Heads (up)   Tails (down) | 00 | BOTH undoes the last flip | 46/128
+p     Word 5/11, flip 4/11 | Heads (up)   Tails (down) | 001 | BOTH undoes the last flip | 47/128
+n     Word 5/11, flip 5/11 | Heads (up)   Tails (down) | 0011 | BOTH undoes the last flip | 48/128
+p     Word 5/11, flip 6/11 | Heads (up)   Tails (down) | 00110 | BOTH undoes the last flip | 49/128
+p     Word 5/11, flip 7/11 | Heads (up)   Tails (down) | 001101 | BOTH undoes the last flip | 50/128
+n     Word 5/11, flip 8/11 | Heads (up)   Tails (down) | 0011011 | BOTH undoes the last flip | 51/128
+n     Word 5/11, flip 9/11 | Heads (up)   Tails (down) | 00110110 | BOTH undoes the last flip | 52/128
+n     Word 5/11, flip 10/11 | Heads (up)   Tails (down) | 001101100 | BOTH undoes the last flip | 53/128
+p     Word 5/11, flip 11/11 | Heads (up)   Tails (down) | 0011011000 | BOTH undoes the last flip | 54/128
+s     Word 5/11 | < | 00110110001 | 0434  curtain | [ok]
+n     Word 6/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 55/128
+p     Word 6/11, flip 2/11 | Heads (up)   Tails (down) | 0 | BOTH undoes the last flip | 56/128
+p     Word 6/11, flip 3/11 | Heads (up)   Tails (down) | 01 | BOTH undoes the last flip | 57/128
+n     Word 6/11, flip 4/11 | Heads (up)   Tails (down) | 011 | BOTH undoes the last flip | 58/128
+n     Word 6/11, flip 5/11 | Heads (up)   Tails (down) | 0110 | BOTH undoes the last flip | 59/128
+p     Word 6/11, flip 6/11 | Heads (up)   Tails (down) | 01100 | BOTH undoes the last flip | 60/128
+n     Word 6/11, flip 7/11 | Heads (up)   Tails (down) | 011001 | BOTH undoes the last flip | 61/128
+p     Word 6/11, flip 8/11 | Heads (up)   Tails (down) | 0110010 | BOTH undoes the last flip | 62/128
+n     Word 6/11, flip 9/11 | Heads (up)   Tails (down) | 01100101 | BOTH undoes the last flip | 63/128
+p     Word 6/11, flip 10/11 | Heads (up)   Tails (down) | 011001010 | BOTH undoes the last flip | 64/128
+p     Word 6/11, flip 11/11 | Heads (up)   Tails (down) | 0110010101 | BOTH undoes the last flip | 65/128
+s     Word 6/11 | < | 01100101011 | 0812  grace | [ok]
+p     Word 7/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 66/128
+n     Word 7/11, flip 2/11 | Heads (up)   Tails (down) | 1 | BOTH undoes the last flip | 67/128
+p     Word 7/11, flip 3/11 | Heads (up)   Tails (down) | 10 | BOTH undoes the last flip | 68/128
+n     Word 7/11, flip 4/11 | Heads (up)   Tails (down) | 101 | BOTH undoes the last flip | 69/128
+p     Word 7/11, flip 5/11 | Heads (up)   Tails (down) | 1010 | BOTH undoes the last flip | 70/128
+p     Word 7/11, flip 6/11 | Heads (up)   Tails (down) | 10101 | BOTH undoes the last flip | 71/128
+n     Word 7/11, flip 7/11 | Heads (up)   Tails (down) | 101011 | BOTH undoes the last flip | 72/128
+p     Word 7/11, flip 8/11 | Heads (up)   Tails (down) | 1010110 | BOTH undoes the last flip | 73/128
+n     Word 7/11, flip 9/11 | Heads (up)   Tails (down) | 10101101 | BOTH undoes the last flip | 74/128
+n     Word 7/11, flip 10/11 | Heads (up)   Tails (down) | 101011010 | BOTH undoes the last flip | 75/128
+p     Word 7/11, flip 11/11 | Heads (up)   Tails (down) | 1010110100 | BOTH undoes the last flip | 76/128
+s     Word 7/11 | < | 10101101001 | 1386  pudding | [ok]
+p     Word 8/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 77/128
+p     Word 8/11, flip 2/11 | Heads (up)   Tails (down) | 1 | BOTH undoes the last flip | 78/128
+n     Word 8/11, flip 3/11 | Heads (up)   Tails (down) | 11 | BOTH undoes the last flip | 79/128
+p     Word 8/11, flip 4/11 | Heads (up)   Tails (down) | 110 | BOTH undoes the last flip | 80/128
+p     Word 8/11, flip 5/11 | Heads (up)   Tails (down) | 1101 | BOTH undoes the last flip | 81/128
+p     Word 8/11, flip 6/11 | Heads (up)   Tails (down) | 11011 | BOTH undoes the last flip | 82/128
+p     Word 8/11, flip 7/11 | Heads (up)   Tails (down) | 110111 | BOTH undoes the last flip | 83/128
+p     Word 8/11, flip 8/11 | Heads (up)   Tails (down) | 1101111 | BOTH undoes the last flip | 84/128
+p     Word 8/11, flip 9/11 | Heads (up)   Tails (down) | 11011111 | BOTH undoes the last flip | 85/128
+p     Word 8/11, flip 10/11 | Heads (up)   Tails (down) | 110111111 | BOTH undoes the last flip | 86/128
+n     Word 8/11, flip 11/11 | Heads (up)   Tails (down) | 1101111111 | BOTH undoes the last flip | 87/128
+s     Word 8/11 | < | 11011111110 | 1791  thank | [ok]
+n     Word 9/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 88/128
+n     Word 9/11, flip 2/11 | Heads (up)   Tails (down) | 0 | BOTH undoes the last flip | 89/128
+p     Word 9/11, flip 3/11 | Heads (up)   Tails (down) | 00 | BOTH undoes the last flip | 90/128
+p     Word 9/11, flip 4/11 | Heads (up)   Tails (down) | 001 | BOTH undoes the last flip | 91/128
+n     Word 9/11, flip 5/11 | Heads (up)   Tails (down) | 0011 | BOTH undoes the last flip | 92/128
+p     Word 9/11, flip 6/11 | Heads (up)   Tails (down) | 00110 | BOTH undoes the last flip | 93/128
+n     Word 9/11, flip 7/11 | Heads (up)   Tails (down) | 001101 | BOTH undoes the last flip | 94/128
+n     Word 9/11, flip 8/11 | Heads (up)   Tails (down) | 0011010 | BOTH undoes the last flip | 95/128
+p     Word 9/11, flip 9/11 | Heads (up)   Tails (down) | 00110100 | BOTH undoes the last flip | 96/128
+n     Word 9/11, flip 10/11 | Heads (up)   Tails (down) | 001101001 | BOTH undoes the last flip | 97/128
+p     Word 9/11, flip 11/11 | Heads (up)   Tails (down) | 0011010010 | BOTH undoes the last flip | 98/128
+s     Word 9/11 | < | 00110100101 | 0422  cruise | [ok]
+n     Word 10/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 99/128
+p     Word 10/11, flip 2/11 | Heads (up)   Tails (down) | 0 | BOTH undoes the last flip | 100/128
+n     Word 10/11, flip 3/11 | Heads (up)   Tails (down) | 01 | BOTH undoes the last flip | 101/128
+n     Word 10/11, flip 4/11 | Heads (up)   Tails (down) | 010 | BOTH undoes the last flip | 102/128
+n     Word 10/11, flip 5/11 | Heads (up)   Tails (down) | 0100 | BOTH undoes the last flip | 103/128
+p     Word 10/11, flip 6/11 | Heads (up)   Tails (down) | 01000 | BOTH undoes the last flip | 104/128
+p     Word 10/11, flip 7/11 | Heads (up)   Tails (down) | 010001 | BOTH undoes the last flip | 105/128
+p     Word 10/11, flip 8/11 | Heads (up)   Tails (down) | 0100011 | BOTH undoes the last flip | 106/128
+n     Word 10/11, flip 9/11 | Heads (up)   Tails (down) | 01000111 | BOTH undoes the last flip | 107/128
+p     Word 10/11, flip 10/11 | Heads (up)   Tails (down) | 010001110 | BOTH undoes the last flip | 108/128
+n     Word 10/11, flip 11/11 | Heads (up)   Tails (down) | 0100011101 | BOTH undoes the last flip | 109/128
+s     Word 10/11 | < | 01000111010 | 0571  elder | [ok]
+n     Word 11/11, flip 1/11 | Heads (up)   Tails (down) | BOTH undoes the last flip | 110/128
+p     Word 11/11, flip 2/11 | Heads (up)   Tails (down) | 0 | BOTH undoes the last flip | 111/128
+n     Word 11/11, flip 3/11 | Heads (up)   Tails (down) | 01 | BOTH undoes the last flip | 112/128
+n     Word 11/11, flip 4/11 | Heads (up)   Tails (down) | 010 | BOTH undoes the last flip | 113/128
+n     Word 11/11, flip 5/11 | Heads (up)   Tails (down) | 0100 | BOTH undoes the last flip | 114/128
+p     Word 11/11, flip 6/11 | Heads (up)   Tails (down) | 01000 | BOTH undoes the last flip | 115/128
+p     Word 11/11, flip 7/11 | Heads (up)   Tails (down) | 010001 | BOTH undoes the last flip | 116/128
+n     Word 11/11, flip 8/11 | Heads (up)   Tails (down) | 0100011 | BOTH undoes the last flip | 117/128
+p     Word 11/11, flip 9/11 | Heads (up)   Tails (down) | 01000110 | BOTH undoes the last flip | 118/128
+p     Word 11/11, flip 10/11 | Heads (up)   Tails (down) | 010001101 | BOTH undoes the last flip | 119/128
+p     Word 11/11, flip 11/11 | Heads (up)   Tails (down) | 0100011011 | BOTH undoes the last flip | 120/128
+s     Word 11/11 | < | 01000110111 | 0568  eight | [ok]
+n     Check the flips | < | 01. 10011110100 ozone | 02. 01000010111 drill | 03. 01100101010 grab | 04. 01010101101 fiber | 1/3 | ok
+n     Check the flips | < | 05. 00110110001 curtain | 06. 01100101011 grace | 07. 10101101001 pudding | 08. 11011111110 thank | 2/3 | ok
+n     Check the flips | < | 09. 00110100101 cruise | 10. 01000111010 elder | 11. 01000110111 eight | 3/3 | ok
+s     Check the flips | < | 09. 00110100101 cruise | 10. 01000111010 elder | 11. 01000110111 eight | 3/3 | [ok]
+p     Final bits 1/7 | Heads (up)   Tails (down) | BOTH undoes the last flip | 121/128
+n     Final bits 2/7 | Heads (up)   Tails (down) | 1 | BOTH undoes the last flip | 122/128
+p     Final bits 3/7 | Heads (up)   Tails (down) | 10 | BOTH undoes the last flip | 123/128
+n     Final bits 4/7 | Heads (up)   Tails (down) | 101 | BOTH undoes the last flip | 124/128
+n     Final bits 5/7 | Heads (up)   Tails (down) | 1010 | BOTH undoes the last flip | 125/128
+p     Final bits 6/7 | Heads (up)   Tails (down) | 10100 | BOTH undoes the last flip | 126/128
+n     Final bits 7/7 | Heads (up)   Tails (down) | 101001 | BOTH undoes the last flip | 127/128
+n     BIP39 words | < | 01. ozone | 02. drill | 03. grab | 04. fiber | 1/3 | ok
+n     BIP39 words | < | 05. curtain | 06. grace | 07. pudding | 08. thank | 2/3 | ok
+n     BIP39 words | < | 09. cruise | 10. elder | 11. eight | 12. picnic | 3/3 | ok
+s     BIP39 words | < | 09. cruise | 10. elder | 11. eight | 12. picnic | 3/3 | [ok]
+s     Confirm backup | < | Retype 5 of the 12 words | Have your backup ready | [ok]
+15ns  Word 2/12 | - | [d]
+3ns   Word 2/12 | d | [r]
+5ns   Word 2/12 | dr | [i]
+ns    Word 2/12  dri | < | drift | [drill] | drink
+14ns  Word 5/12 | - | [c]
+6ns   Word 5/12 | c | [u]
+5ns   Word 5/12 | cu | [r]
+nns   Word 5/12  cur | < | curious | current | [curtain]
+5ns   Word 8/12 | - | [t]
+6ns   Word 8/12 | t | [h]
+5ns   Word 8/12 | th | [a]
+s     Word 8/12  tha | < | [thank] | that
+16ns  Word 11/12 | - | [e]
+nns   Word 11/12 | e | [i]
+s     Word 11/12  ei | < | [eight] | either
+ns    Word 12/12 | - | [p]
+8ns   Word 12/12 | p | [i]
+10ns  Word 12/12 | pi | [c]
+s     Word 12/12  pic | < | [picnic] | picture
+s     Backup confirmed | [<] | Words matched
+      Wallet @a07d432c | [Backup] | Extended public key | Derivation

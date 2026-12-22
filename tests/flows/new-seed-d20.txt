@@ -1,0 +1,160 @@
+t     splash
+s     Origo | [New Seed] | Restore Seed | Settings
+s     New Seed | < | [From entropy] | Complete checksum
+ns    Entropy source | < | D6 dice | [D20 dice] | Coin flips
+ns    Seed length | < | 12 words | [24 words]
+s     D20 dice | < | Only 1 to 16 count | Roll 17 to 20 again | [ok]
+6ps   Word 1/23, roll 1/3 | [7] | 0/256
+8ps   Word 1/23, roll 2/3 | [9] | 4/256
+11ps  Word 1/23, roll 3/3 | [12] | 8/256
+s     Word 1/23 | < | 7, 9, 12 | 0838  hamster | [ok]
+3ps   Word 2/23, roll 1/3 | [4] | 11/256
+12ps  Word 2/23, roll 2/3 | [13] | 15/256
+14ps  Word 2/23, roll 3/3 | [15] | 19/256
+s     Word 2/23 | < | 4, 13, 15 | 0488  diagram | [ok]
+15ps  Word 3/23, roll 1/3 | [16] | 22/256
+15ps  Word 3/23, roll 2/3 | [16] | 26/256
+15ps  Word 3/23, roll 3/3 | [16] | 30/256
+n     Word 3/23 | < | 16, 16, 16 | 2048  zoo | [ok]
+s     Word 3/23 | [<] | 16, 16, 16 | 2048  zoo | ok
+n     Roll word 3 again? | [<] | 2048  zoo | These rolls are lost | ok
+s     Roll word 3 again? | < | 2048  zoo | These rolls are lost | [ok]
+10ps  Word 3/23, roll 1/3 | [11] | 22/256
+11ps  Word 3/23, roll 2/3 | [12] | 26/256
+3ps   Word 3/23, roll 3/3 | [4] | 30/256
+s     Word 3/23 | < | 11, 12, 4 | 1370  private | [ok]
+4ps   Word 4/23, roll 1/3 | [5] | 33/256
+4ps   Word 4/23, roll 2/3 | [5] | 37/256
+6ps   Word 4/23, roll 3/3 | [7] | 41/256
+s     Word 4/23 | < | 5, 5, 7 | 0548  dutch | [ok]
+pps   Word 5/23, roll 1/3 | [3] | 44/256
+4ps   Word 5/23, roll 2/3 | [5] | 48/256
+9ps   Word 5/23, roll 3/3 | [10] | 52/256
+s     Word 5/23 | < | 3, 5, 10 | 0293  cause | [ok]
+3ps   Word 6/23, roll 1/3 | [4] | 55/256
+9ps   Word 6/23, roll 2/3 | [10] | 59/256
+14ps  Word 6/23, roll 3/3 | [15] | 63/256
+s     Word 6/23 | < | 4, 10, 15 | 0464  delay | [ok]
+10ps  Word 7/23, roll 1/3 | [11] | 66/256
+11ps  Word 7/23, roll 2/3 | [12] | 70/256
+3ps   Word 7/23, roll 3/3 | [4] | 74/256
+s     Word 7/23 | < | 11, 12, 4 | 1370  private | [ok]
+8ps   Word 8/23, roll 1/3 | [9] | 77/256
+10ps  Word 8/23, roll 2/3 | [11] | 81/256
+s     Word 8/23, roll 3/3 | [1] | 85/256
+s     Word 8/23 | < | 9, 11, 1 | 1105  meat | [ok]
+12ps  Word 9/23, roll 1/3 | [13] | 88/256
+11ps  Word 9/23, roll 2/3 | [12] | 92/256
+9ps   Word 9/23, roll 3/3 | [10] | 96/256
+s     Word 9/23 | < | 13, 12, 10 | 1629  slide | [ok]
+14ps  Word 10/23, roll 1/3 | [15] | 99/256
+3ps   Word 10/23, roll 2/3 | [4] | 103/256
+6ps   Word 10/23, roll 3/3 | [7] | 107/256
+s     Word 10/23 | < | 15, 4, 7 | 1820  toddler | [ok]
+11ps  Word 11/23, roll 1/3 | [12] | 110/256
+pps   Word 11/23, roll 2/3 | [3] | 114/256
+11ps  Word 11/23, roll 3/3 | [12] | 118/256
+s     Word 11/23 | < | 12, 3, 12 | 1430  razor | [ok]
+ps    Word 12/23, roll 1/3 | [2] | 121/256
+9ps   Word 12/23, roll 2/3 | [10] | 125/256
+8ps   Word 12/23, roll 3/3 | [9] | 129/256
+s     Word 12/23 | < | 2, 10, 9 | 0205  book | [ok]
+6ps   Word 13/23, roll 1/3 | [7] | 132/256
+8ps   Word 13/23, roll 2/3 | [9] | 136/256
+15ps  Word 13/23, roll 3/3 | [16] | 140/256
+s     Word 13/23 | < | 7, 9, 16 | 0840  happy | [ok]
+5ps   Word 14/23, roll 1/3 | [6] | 143/256
+pps   Word 14/23, roll 2/3 | [3] | 147/256
+14ps  Word 14/23, roll 3/3 | [15] | 151/256
+s     Word 14/23 | < | 6, 3, 15 | 0664  fancy | [ok]
+6ps   Word 15/23, roll 1/3 | [7] | 154/256
+4ps   Word 15/23, roll 2/3 | [5] | 158/256
+13ps  Word 15/23, roll 3/3 | [14] | 162/256
+s     Word 15/23 | < | 7, 5, 14 | 0807  gospel | [ok]
+13ps  Word 16/23, roll 1/3 | [14] | 165/256
+15ps  Word 16/23, roll 2/3 | [16] | 169/256
+pps   Word 16/23, roll 3/3 | [3] | 173/256
+s     Word 16/23 | < | 14, 16, 3 | 1786  tennis | [ok]
+8ps   Word 17/23, roll 1/3 | [9] | 176/256
+7ps   Word 17/23, roll 2/3 | [8] | 180/256
+9ps   Word 17/23, roll 3/3 | [10] | 184/256
+s     Word 17/23 | < | 9, 8, 10 | 1085  maple | [ok]
+3ps   Word 18/23, roll 1/3 | [4] | 187/256
+14ps  Word 18/23, roll 2/3 | [15] | 191/256
+pps   Word 18/23, roll 3/3 | [3] | 195/256
+s     Word 18/23 | < | 4, 15, 3 | 0498  dilemma | [ok]
+8ps   Word 19/23, roll 1/3 | [9] | 198/256
+3ps   Word 19/23, roll 2/3 | [4] | 202/256
+ps    Word 19/23, roll 3/3 | [2] | 206/256
+s     Word 19/23 | < | 9, 4, 2 | 1049  loan | [ok]
+15ps  Word 20/23, roll 1/3 | [16] | 209/256
+13ps  Word 20/23, roll 2/3 | [14] | 213/256
+6ps   Word 20/23, roll 3/3 | [7] | 217/256
+s     Word 20/23 | < | 16, 14, 7 | 2028  word | [ok]
+12ps  Word 21/23, roll 1/3 | [13] | 220/256
+7ps   Word 21/23, roll 2/3 | [8] | 224/256
+5ps   Word 21/23, roll 3/3 | [6] | 228/256
+s     Word 21/23 | < | 13, 8, 6 | 1595  shrug | [ok]
+7ps   Word 22/23, roll 1/3 | [8] | 231/256
+3ps   Word 22/23, roll 2/3 | [4] | 235/256
+6ps   Word 22/23, roll 3/3 | [7] | 239/256
+s     Word 22/23 | < | 8, 4, 7 | 0924  inflict | [ok]
+3ps   Word 23/23, roll 1/3 | [4] | 242/256
+9ps   Word 23/23, roll 2/3 | [10] | 246/256
+15ps  Word 23/23, roll 3/3 | [16] | 250/256
+s     Word 23/23 | < | 4, 10, 16 | 0464  delay | [ok]
+n     Check the rolls | < | 01. 7,9,12 hamster | 02. 4,13,15 diagram | 03. 11,12,4 private | 04. 5,5,7 dutch | 1/6 | ok
+n     Check the rolls | < | 05. 3,5,10 cause | 06. 4,10,15 delay | 07. 11,12,4 private | 08. 9,11,1 meat | 2/6 | ok
+n     Check the rolls | < | 09. 13,12,10 slide | 10. 15,4,7 toddler | 11. 12,3,12 razor | 12. 2,10,9 book | 3/6 | ok
+n     Check the rolls | < | 13. 7,9,16 happy | 14. 6,3,15 fancy | 15. 7,5,14 gospel | 16. 14,16,3 tennis | 4/6 | ok
+n     Check the rolls | < | 17. 9,8,10 maple | 18. 4,15,3 dilemma | 19. 9,4,2 loan | 20. 16,14,7 word | 5/6 | ok
+n     Check the rolls | < | 21. 13,8,6 shrug | 22. 8,4,7 inflict | 23. 4,10,16 delay | 6/6 | ok
+s     Check the rolls | < | 21. 13,8,6 shrug | 22. 8,4,7 inflict | 23. 4,10,16 delay | 6/6 | [ok]
+p     Final bits 1/3 | Heads (up)   Tails (down) | BOTH undoes the last flip | 253/256
+n     Final bits 2/3 | Heads (up)   Tails (down) | 1 | BOTH undoes the last flip | 254/256
+n     Final bits 3/3 | Heads (up)   Tails (down) | 10 | BOTH undoes the last flip | 255/256
+n     BIP39 words | < | 01. hamster | 02. diagram | 03. private | 04. dutch | 1/6 | ok
+n     BIP39 words | < | 05. cause | 06. delay | 07. private | 08. meat | 2/6 | ok
+n     BIP39 words | < | 09. slide | 10. toddler | 11. razor | 12. book | 3/6 | ok
+n     BIP39 words | < | 13. happy | 14. fancy | 15. gospel | 16. tennis | 4/6 | ok
+n     BIP39 words | < | 17. maple | 18. dilemma | 19. loan | 20. word | 5/6 | ok
+n     BIP39 words | < | 21. shrug | 22. inflict | 23. delay | 24. length | 6/6 | ok
+s     BIP39 words | < | 21. shrug | 22. inflict | 23. delay | 24. length | 6/6 | [ok]
+s     Confirm backup | < | Retype 9 of the 24 words | Have your backup ready | [ok]
+15ns  Word 2/24 | - | [d]
+ns    Word 2/24 | d | [i]
+8ns   Word 2/24 | di | [a]
+s     Word 2/24  dia | < | [diagram] | dial | diamond
+14ns  Word 5/24 | - | [c]
+9ns   Word 5/24 | c | [a]
+11ns  Word 5/24 | ca | [u]
+ns    Word 5/24  cau | < | caught | [cause] | caution
+24ns  Word 8/24 | - | [m]
+5ns   Word 8/24 | m | [e]
+8ns   Word 8/24 | me | [a]
+3ns   Word 8/24  mea | < | mean | measure | [meat]
+3ns   Word 11/24 | - | [r]
+nns   Word 11/24 | r | [a]
+12ns  Word 11/24 | ra | [z]
+s     Word 11/24  raz | < | [razor]
+17ns  Word 14/24 | - | [f]
+7ns   Word 14/24 | f | [a]
+6ns   Word 14/24 | fa | [n]
+ns    Word 14/24  fan | < | fan | [fancy] | fantasy
+24ns  Word 17/24 | - | [m]
+4ns   Word 17/24 | m | [a]
+9ns   Word 17/24 | ma | [p]
+s     Word 17/24  map | < | [maple]
+8ns   Word 20/24 | - | [w]
+5ns   Word 20/24 | w | [o]
+5ns   Word 20/24  wo | < | wood | wool | [word]
+15ns  Word 23/24 | - | [d]
+s     Word 23/24 | d | [e]
+3ns   Word 23/24 | de | [l]
+s     Word 23/24  del | < | [delay] | deliver
+23ns  Word 24/24 | - | [l]
+5ns   Word 24/24 | l | [e]
+4ns   Word 24/24 | le | [n]
+ns    Word 24/24  len | < | lend | [length] | lens
+s     Backup confirmed | [<] | Words matched
+      Wallet @4a2af669 | [Backup] | Extended public key | Derivation

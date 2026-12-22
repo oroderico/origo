@@ -114,10 +114,44 @@ origo_target(origo-replay)
 target_compile_definitions(origo-replay PRIVATE ORIGO_VERSION="${ORIGO_VERSION}")
 target_link_libraries(origo-replay PRIVATE wally_host m)
 
-# Flows of the app walked through origo-replay.
+# origo-replay that also says what each screen shows, for the tests that walk
+# whole flows (see screen_text.c).
+set(SCREEN_FUNCTIONS
+    seedtool_display_flush
+    seedtool_render_digits
+    seedtool_render_keyboard
+    seedtool_render_level
+    seedtool_render_nav_grouped
+    seedtool_render_nav_list
+    seedtool_render_nav_rows
+    seedtool_render_nav_text
+    seedtool_render_qr
+    seedtool_render_qr_address
+    seedtool_render_qr_bytes
+    seedtool_render_qr_bytes_map
+    seedtool_render_qr_bytes_region
+    seedtool_render_screen
+    seedtool_render_splash
+    seedtool_render_stackbit_physical_screen
+    seedtool_render_stackbit_screen
+    seedtool_render_tally_screen
+    seedtool_render_value_box)
+add_executable(origo-screens origo_replay.c screen_text.c ${APP_SOURCES} ${CORE_SOURCES} ${RENDER_SOURCES})
+origo_target(origo-screens)
+target_compile_definitions(origo-screens PRIVATE ORIGO_VERSION="${ORIGO_VERSION}")
+target_link_libraries(origo-screens PRIVATE wally_host m)
+foreach(function ${SCREEN_FUNCTIONS})
+    target_link_options(origo-screens PRIVATE "LINKER:--wrap=${function}")
+endforeach()
+
+# Flows of the app walked through origo-replay and origo-screens.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME replay_quiz
     COMMAND Python3::Interpreter "${ORIGO_ROOT}/tests/replay_quiz.py" $<TARGET_FILE:origo-replay>)
+add_test(NAME replay_flows
+    COMMAND Python3::Interpreter "${ORIGO_ROOT}/tests/replay_flows.py" $<TARGET_FILE:origo-screens>)
+add_test(NAME replay_random
+    COMMAND Python3::Interpreter "${ORIGO_ROOT}/tests/replay_random.py" $<TARGET_FILE:origo-screens>)
 
 # The simulator runs the firmware's app against an SDL window. The tests above
 # do not need it, so a machine without SDL still builds and runs them.

@@ -1,0 +1,71 @@
+start tn3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s10n4s
+ns    Wallet @73c5da0a | Backup | [Extended public key] | Derivation
+s     Extended public key | < | [xpub] | zpub | Descriptor
+n     [73c5da0a/84'/0'/0'] | < | xpub6CatWdiZiodmUeTDp | 8LT5or8nmbKNcuyvz7Wyks | VFkKB4RHwCD3XyuvPEbv | 1/2 | next
+n     [73c5da0a/84'/0'/0'] | < | qAQY3rAPshWcMLoP2fMF | MKHPJ4ZeZXYVUhLv1VMrj | PC7PW6V | 2/2 | next
+s     [73c5da0a/84'/0'/0'] | < | qAQY3rAPshWcMLoP2fMF | MKHPJ4ZeZXYVUhLv1VMrj | PC7PW6V | 2/2 | [next]
+n     QR export | [<] | Account key included | A photo reveals every address | ok
+s     QR export | < | Account key included | A photo reveals every address | [ok]
+t     BIP84 xpub 1/4 | [<] | sun | QR code | B$2U0400LM3TGYZVMRQTAYJPHA2COLZQE4XTAJ25PBYHKYRWINQXIV3ENFNGS33E
+t     BIP84 xpub 2/4 | [<] | sun | QR code | B$2U0401NVKWKVCEOA4EYVBVN5ZDQ3TNMJFU4Y3VPF3HUN2XPFVXGVSGNNFUENCS
+t     BIP84 xpub 3/4 | [<] | sun | QR code | B$2U0402JB3UGRBTLB4XK5SQIVRHM4KBKFMTG4SBKBZWQV3DJVGG6UBSMZGUMTKL
+t     BIP84 xpub 4/4 | [<] | sun | QR code | B$2U0403JBIEUNC2MVNFQWKWKVUEY5RRKZGXE2SQIM3VAVZWKY
+s     BIP84 xpub 1/4 | [<] | sun | QR code | B$2U0400LM3TGYZVMRQTAYJPHA2COLZQE4XTAJ25PBYHKYRWINQXIV3ENFNGS33E
+ns    Extended public key | < | xpub | [zpub] | Descriptor
+n     [73c5da0a/84'/0'/0'] | < | zpub6rFR7y4Q2AijBEqTUq | uhVz398htDFrtymD9xYYfG | 1m4wAcvPhXNfE3EfH1r1A | 1/2 | next
+n     [73c5da0a/84'/0'/0'] | < | DqtfSdVCToUG868RvUUkg | DKf31mGDtKsAYz2oz2AGu | tZYs | 2/2 | next
+s     [73c5da0a/84'/0'/0'] | < | DqtfSdVCToUG868RvUUkg | DKf31mGDtKsAYz2oz2AGu | tZYs | 2/2 | [next]
+n     QR export | [<] | Account key included | A photo reveals every address | ok
+s     QR export | < | Account key included | A photo reveals every address | [ok]
+t     BIP84 zpub 1/4 | [<] | sun | QR code | B$2U0400LM3TGYZVMRQTAYJPHA2COLZQE4XTAJ25PJYHKYRWOJDFEN3ZGRITEQLJ
+t     BIP84 zpub 2/4 | [<] | sun | QR code | B$2U0401NJBEK4KUKVYXK2CWPIZTSODIORCEM4TUPFWUIOLYLFMWMRZRNU2HOQLD
+t     BIP84 zpub 3/4 | [<] | sun | QR code | B$2U0402OZIGQWCOMZCTGRLGJAYXEMKBIRYXIZSTMRLEGVDPKVDTQNRYKJ3FKVLL
+t     BIP84 zpub 4/4 | [<] | sun | QR code | B$2U0403M5CEWZRTGFWUORDUJNZUCWL2GJXXUMSBI52XIWSZOM
+s     BIP84 zpub 1/4 | [<] | sun | QR code | B$2U0400LM3TGYZVMRQTAYJPHA2COLZQE4XTAJ25PJYHKYRWOJDFEN3ZGRITEQLJ
+ns    Extended public key | < | xpub | zpub | [Descriptor]
+n     Descriptor export | [<] | Account key included | A photo reveals every address | ok
+s     Descriptor export | < | Account key included | A photo reveals every address | [ok]
+n     Descriptor | < | wpkh([73c5da0a/84'/0'/0'] | xpub6CatWdiZiodmUeTDp | 8LT5or8nmbKNcuyvz7Wyks | 1/3 | next
+n     Descriptor | < | VFkKB4RHwCD3XyuvPEbv | qAQY3rAPshWcMLoP2fMF | MKHPJ4ZeZXYVUhLv1VMrj | 2/3 | next
+n     Descriptor | < | PC7PW6V/<0;1>/*)#hpg6d | 6w2 | 3/3 | next
+s     Descriptor | < | PC7PW6V/<0;1>/*)#hpg6d | 6w2 | 3/3 | [next]
+t     Descriptor 1/4 | [<] | sun | QR code | B$2U0400O5YGW2BILM3TGYZVMRQTAYJPHA2COLZQE4XTAJ25PBYHKYRWINQXIV3ENFNGS33E
+t     Descriptor 2/4 | [<] | sun | QR code | B$2U0401NVKWKVCEOA4EYVBVN5ZDQ3TNMJFU4Y3VPF3HUN2XPFVXGVSGNNFUENCSJB3UGRBT
+t     Descriptor 3/4 | [<] | sun | QR code | B$2U0402LB4XK5SQIVRHM4KBKFMTG4SBKBZWQV3DJVGG6UBSMZGUMTKLJBIEUNC2MVNFQWKW
+t     Descriptor 4/4 | [<] | sun | QR code | B$2U0403KVUEY5RRKZGXE2SQIM3VAVZWKYXTYMB3GE7C6KRJENUHAZZWMQ3HOMQ
+s     Descriptor 1/4 | [<] | sun | QR code | B$2U0400O5YGW2BILM3TGYZVMRQTAYJPHA2COLZQE4XTAJ25PBYHKYRWINQXIV3ENFNGS33E
+ns    Extended public key | [<] | xpub | zpub | Descriptor
+ns    Wallet @73c5da0a | Backup | Extended public key | [Derivation]
+ns    Derivation | < | Passphrase: none | [Type: Native SegWit] | Account: 0
+ns    Type | < | Native SegWit (BIP84) | [Taproot (BIP86)] | Nested SegWit (BIP49)
+ns    Derivation | < | Passphrase: none | Type: Taproot | [Account: 0]
+4ns   Account | - | [1]
+11ns  Account | 1 | [2]
+3ns   Account | 12 | [OK]
+ns    Derivation | [<] | Passphrase: none | Type: Taproot | Account: 12
+5ns   Wallet @73c5da0a | Backup | [Extended public key] | Derivation
+s     Extended public key | < | [xpub] | Descriptor
+n     [73c5da0a/86'/0'/12'] | < | xpub6BgBgsespWvEw55gB | Z2nSTuFpx26hvumNERVxiH | WtknhNdU2sJuC5uwzaoxxr | 1/2 | next
+n     [73c5da0a/86'/0'/12'] | < | SW7d3BnMGErTfopARYKso | 5tF1pt9Q2xRyAav4MTnMK | JLvy | 2/2 | next
+s     [73c5da0a/86'/0'/12'] | < | SW7d3BnMGErTfopARYKso | 5tF1pt9Q2xRyAav4MTnMK | JLvy | 2/2 | [next]
+n     QR export | [<] | Account key included | A photo reveals every address | ok
+s     QR export | < | Account key included | A photo reveals every address | [ok]
+t     BIP86 xpub 1/4 | [<] | sun | QR code | B$2U0400LM3TGYZVMRQTAYJPHA3COLZQE4XTCMRHLV4HA5LCGZBGOQTHONSXG4CX
+t     BIP86 xpub 2/4 | [<] | sun | QR code | B$2U0401OZCXONJVM5BFUMTOKNKHKRTQPAZDM2DWOVWU4RKSKZ4GSSCXORVW42CO
+t     BIP86 xpub 3/4 | [<] | sun | QR code | B$2U0402MRKTE42KOVBTK5LXPJQW66DYOJJVON3EGNBG4TKHIVZFIZTPOBAVEWKL
+t     BIP86 xpub 4/4 | [<] | sun | QR code | B$2U0403ONXTK5CGGFYHIOKRGJ4FE6KBMF3DITKUNZGUWSSMOZ4Q
+s     BIP86 xpub 1/4 | [<] | sun | QR code | B$2U0400LM3TGYZVMRQTAYJPHA3COLZQE4XTCMRHLV4HA5LCGZBGOQTHONSXG4CX
+ns    Extended public key | < | xpub | [Descriptor]
+n     Descriptor export | [<] | Account key included | A photo reveals every address | ok
+s     Descriptor export | < | Account key included | A photo reveals every address | [ok]
+n     Descriptor | < | tr([73c5da0a/86'/0'/12']xp | ub6BgBgsespWvEw55gBZ2 | nSTuFpx26hvumNERVxiHW | 1/3 | next
+n     Descriptor | < | tknhNdU2sJuC5uwzaoxxrS | W7d3BnMGErTfopARYKso5 | tF1pt9Q2xRyAav4MTnMKJ | 2/3 | next
+n     Descriptor | < | Lvy/<0;1>/*)#hj80dzna | 3/3 | next
+s     Descriptor | < | Lvy/<0;1>/*)#hj80dzna | 3/3 | [next]
+t     Descriptor 1/4 | [<] | sun | QR code | B$2U0400ORZCQWZXGNRTKZDBGBQS6OBWE4XTAJZPGEZCOXLYOB2WENSCM5BGO43FONYFO5SF
+t     Descriptor 2/4 | [<] | sun | QR code | B$2U0401O42TKZ2CLIZG4U2UOVDHA6BSGZUHM5LNJZCVEVTYNFEFO5DLNZUE4ZCVGJZUU5KD
+t     Descriptor 3/4 | [<] | sun | QR code | B$2U0402GV2XO6TBN54HQ4STK43WIM2CNZGUORLSKRTG64CBKJMUW43PGV2EMMLQOQ4VCMTY
+t     Descriptor 4/4 | [<] | sun | QR code | B$2U0403KJ4UCYLWGRGVI3SNJNFEY5TZF46DAOZRHYXSUKJDNBVDQMDEPJXGC
+s     Descriptor 1/4 | [<] | sun | QR code | B$2U0400ORZCQWZXGNRTKZDBGBQS6OBWE4XTAJZPGEZCOXLYOB2WENSCM5BGO43FONYFO5SF
+ns    Extended public key | [<] | xpub | Descriptor
+      Wallet @73c5da0a | Backup | [Extended public key] | Derivation

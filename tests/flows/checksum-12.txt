@@ -1,0 +1,57 @@
+t     splash
+s     Origo | [New Seed] | Restore Seed | Settings
+ns    New Seed | < | From entropy | [Complete checksum]
+s     Complete checksum | < | [11 words + 7 coins] | 23 words + 3 coins
+s     Word entry | < | [Type the letters] | Enter word numbers
+s     Word 1/11 | - | [o]
+9ns   Word 1/11 | o | [z]
+s     Word 1/11  oz | < | [ozone]
+15ns  Word 2/11 | - | [d]
+3ns   Word 2/11 | d | [r]
+5ns   Word 2/11 | dr | [i]
+ns    Word 2/11  dri | < | drift | [drill] | drink
+18ns  Word 3/11 | - | [g]
+4ns   Word 3/11 | g | [r]
+nns   Word 3/11 | gr | [a]
+s     Word 3/11  gra | < | [grab] | grace | grain
+17ns  Word 4/11 | - | [f]
+ns    Word 4/11 | f | [i]
+8ns   Word 4/11 | fi | [b]
+s     Word 4/11  fib | < | [fiber]
+14ns  Word 5/11 | - | [c]
+6ns   Word 5/11 | c | [u]
+5ns   Word 5/11 | cu | [r]
+nns   Word 5/11  cur | < | curious | current | [curtain]
+18ns  Word 6/11 | - | [g]
+4ns   Word 6/11 | g | [r]
+nns   Word 6/11 | gr | [a]
+ns    Word 6/11  gra | < | grab | [grace] | grain
+ns    Word 7/11 | - | [p]
+nns   Word 7/11 | p | [u]
+4ns   Word 7/11 | pu | [d]
+s     Word 7/11  pud | < | [pudding]
+5ns   Word 8/11 | - | [t]
+6ns   Word 8/11 | t | [h]
+5ns   Word 8/11 | th | [a]
+s     Word 8/11  tha | < | [thank] | that
+14ns  Word 9/11 | - | [c]
+5ns   Word 9/11 | c | [r]
+s     Word 9/11 | cr | [u]
+nns   Word 9/11  cru | < | crucial | cruel | [cruise]
+16ns  Word 10/11 | - | [e]
+3ns   Word 10/11 | e | [l]
+ns    Word 10/11  el | < | elbow | [elder] | electric
+16ns  Word 11/11 | - | [e]
+nns   Word 11/11 | e | [i]
+s     Word 11/11  ei | < | [eight] | either
+p     Coin flip 1/7 | Heads (up)   Tails (down) | BOTH undoes the last flip
+n     Coin flip 2/7 | Heads (up)   Tails (down) | 1 | BOTH undoes the last flip
+p     Coin flip 3/7 | Heads (up)   Tails (down) | 10 | BOTH undoes the last flip
+n     Coin flip 4/7 | Heads (up)   Tails (down) | 101 | BOTH undoes the last flip
+n     Coin flip 5/7 | Heads (up)   Tails (down) | 1010 | BOTH undoes the last flip
+p     Coin flip 6/7 | Heads (up)   Tails (down) | 10100 | BOTH undoes the last flip
+n     Coin flip 7/7 | Heads (up)   Tails (down) | 101001 | BOTH undoes the last flip
+n     Completed mnemonic | < | ozone drill grab fiber  | curtain grace pudding  | thank cruise elder eight  | 1/2 | next
+n     Completed mnemonic | < | picnic | 2/2 | next
+s     Completed mnemonic | < | picnic | 2/2 | [next]
+      Wallet @a07d432c | [Backup] | Extended public key | Derivation
