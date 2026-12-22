@@ -114,6 +114,11 @@ origo_target(origo-replay)
 target_compile_definitions(origo-replay PRIVATE ORIGO_VERSION="${ORIGO_VERSION}")
 target_link_libraries(origo-replay PRIVATE wally_host m)
 
+# Flows of the app walked through origo-replay.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME replay_quiz
+    COMMAND Python3::Interpreter "${ORIGO_ROOT}/tests/replay_quiz.py" $<TARGET_FILE:origo-replay>)
+
 # The simulator runs the firmware's app against an SDL window. The tests above
 # do not need it, so a machine without SDL still builds and runs them.
 pkg_check_modules(SDL2 IMPORTED_TARGET sdl2)

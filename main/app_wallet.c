@@ -920,9 +920,14 @@ void show_wallet_data(const char* mnemonic)
     }
 }
 
+/* Words the backup quiz asks for: one of every three, and the last. */
+static size_t quiz_checks(const size_t count) { return count / 3 + 1; }
+
 /* A backup is only as good as its transcription. Quizzes the middle word of
- * every three, as Jade does (process/mnemonic.c): 4 checks for 12 words, 8 for
- * 24. The middle rather than a random word, since no screen here uses the RNG.
+ * every three, as Jade does (process/mnemonic.c), and then the last: 5 checks
+ * for 12 words, 9 for 24. The last because the device computed it, so a reader
+ * who recorded a run word by word may not have it on paper. Fixed rather than
+ * random words, since no screen here uses the RNG.
  * A wrong word restarts the quiz; backing out of a word steps to the previous
  * one, and out of the first leaves. Returns true once a pass matches, false on
  * giving up. */
@@ -932,16 +937,16 @@ static bool confirm_backup(const char* mnemonic, const size_t count)
     uint16_t numbers[24];
     size_t total = 0;
     seedtool_require(seedtool_mnemonic_word_numbers(mnemonic, numbers, 24, &total) == SEEDTOOL_OK);
-    const size_t checks = count / 3;
+    const size_t checks = quiz_checks(count);
     for (;;) {
         bool wrong = false;
         size_t n = 0;
         while (n < checks) {
-            const size_t index = n * 3 + 1;
+            const size_t index = n + 1 < checks ? n * 3 + 1 : count - 1;
             const char* const expected = seedtool_word(numbers[index] - 1);
             char typed[SEEDTOOL_MAX_WORD_LEN + 1] = { 0 };
             /* Unnarrowed on purpose: the quiz asks what the reader wrote down,
-             * and the words it asks for are never the last one anyway. */
+             * and the checksum's few last words would give the answer away. */
             if (!enter_word(index + 1, count, NULL, typed)) {
                 seedtool_zero(typed, sizeof(typed));
                 if (!n) {
@@ -995,7 +1000,7 @@ bool review_backup_and_show_wallet(const char* mnemonic, const size_t words)
              * build. */
             char intro[48];
             (void)snprintf(
-                intro, sizeof(intro), "Retype %u of the %u words", (unsigned)(words / 3), (unsigned)words);
+                intro, sizeof(intro), "Retype %u of the %u words", (unsigned)quiz_checks(words), (unsigned)words);
             const int taken
                 = nav_screen("Confirm backup", intro, "Have your backup ready", "Start quiz", false);
             stage = taken == NAV_CONFIRM ? STAGE_QUIZ : STAGE_WORDS;
