@@ -809,7 +809,7 @@ static bool nav_chrome_bands_do_not_collide(void)
     } screens[] = {
         /* The widest text each screen builds, copied from seedtool_app.c. */
         { "Word 12/24", "mosquito", "Number 2048 of 2048", "Use this word" },
-        { "Confirm backup", "Retype 8 of the 24 words", "Have your backup ready", "Start quiz" },
+        { "Confirm backup", "Retype 9 of the 24 words", "Have your backup ready", "Start quiz" },
         { "Checksum valid", "BIP39 English", "Derivation unlocked", "Open wallet" },
         { "Word doesn't match", "Check your backup", NULL, "Try again" },
         { "Compact SeedQR", "Encodes your ENTIRE seed", "A photo = total loss of funds", "Show QR" },

@@ -155,6 +155,15 @@ Changing or clearing it re-derives the master fingerprint, since that
 fingerprint is a function of it — so the fingerprint is also the check that the
 passphrase in force is the intended one.
 
+## Confirming a new backup
+
+A mnemonic made with `From entropy` is shown as a numbered list, then asked for
+again before the wallet opens: words 2, 5, 8 and 11 of 12, on through 14, 17, 20
+and 23 of 24, and then the last word. The last is the one the device computed, so
+it is not on a sheet filled in as the run was made until it is copied there. Any
+wrong word starts the questions over. Which words are asked never changes, since
+no screen uses the device RNG to choose, so check the others against the list too.
+
 ## Restore and inspect
 
 Existing mnemonics are validated before derivation; a bad checksum blocks the
