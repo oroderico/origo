@@ -267,15 +267,21 @@ spelled with a word: `OK` at 16px is 24px wide in a 24px cell. Backspace is draw
 as an arrow instead of spelled, since the fonts are 95 printable ASCII characters
 and have no glyph for it.
 
-The account key just shown — as `xpub`, `ypub` or `zpub`, whichever — and the address
-last opened from its list (index 0 until one has been) can be shown as QR
-codes. The QR screen steps sideways between the two, each one named in the
-margin beside it, so an account key and the address it belongs to are one press
-apart. An account key is encoded together with its key origin, as
-`[73c5da0a/84'/0'/0']xpub...`, which is what a watch-only wallet needs to
-import the account without being told the derivation path; 131 of the 134
-bytes a version-6 code holds. There is nothing animated to scan: it is one
-image.
+An address is one still QR code. The account key just shown — as `xpub`, `ypub`
+or `zpub`, whichever — and the descriptor are longer than one code can hold at a
+size this display draws legibly, so each is an animated
+[BBQr](https://github.com/coinkite/BBQr) code: four frames, one a second, over
+and over until the screen is left, with the frame's number in the title. The
+frames carry plain text (BBQr encoding `2`, file type `U`), and a frame the
+camera misses comes round again. An account key goes together with its key
+origin, as `[73c5da0a/84'/0'/0']xpub...`, which is what a watch-only wallet
+needs to import the account without being told the derivation path.
+
+**The wallet must be able to read BBQr.** One that reads only still codes, or
+only another animated format, cannot scan these; type the key or the descriptor
+from its text screen instead. No wallet has been recorded here yet as tried with
+this export. `tools/origo_verify.py inspect` prints every frame of the account
+key QR in its `xpub` form, and the text they join into.
 
 **Photographing an account key QR reveals every address of that account, past and
 future.** That is the whole point of the code and the whole cost of it, and the
@@ -328,9 +334,8 @@ physical backup product; Origo has no affiliation with it.
 
 **Compact SeedQR** encodes the mnemonic's raw entropy directly as a byte-mode
 QR — 16 bytes for 12 words, 32 for 24 — with no checksum bits and no word text,
-the SeedSigner/Krux "Compact SeedQR" convention. Unlike the account-key and
-address QR codes above, which are always drawn at the fixed version that holds
-a key origin and an xpub, this code is drawn at the smallest QR version that
+the SeedSigner/Krux "Compact SeedQR" convention. It is one still code, not
+animated like the account key's, drawn at the smallest QR version that
 holds its entropy — version 1 for 16 bytes, version 2 for 32 — matching the
 "compact" of the convention's name rather than padding it out with meaningless
 filler modules. Before anything is drawn, the

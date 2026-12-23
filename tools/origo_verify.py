@@ -6,6 +6,7 @@ Run this script from a trusted, offline environment.
 """
 
 import argparse
+import base64
 import hashlib
 import hmac
 from pathlib import Path
@@ -57,21 +58,43 @@ def word_numbers(mnemonic):
         raise ValueError("word is not in BIP39 English") from exc
 
 
-"""Version 6 at ECC low, which is what the device encoder is pinned to."""
-QR_CAPACITY = 134
+"""Alphanumeric characters in a version 3 code at ECC low, the largest the
+device draws a BBQr frame at, and how many of them each frame's header takes."""
+BBQR_FRAME_CHARS = 77
+BBQR_HEADER_CHARS = 8
+BASE36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 
 def account_qr_payload(fingerprint, purpose, xpub, account=0):
-    """Exactly the bytes the device puts in the account key QR.
+    """The text a wallet has once it has read every frame of the account key QR.
 
     Key origin then xpub with no separator, which is what a watch-only wallet
     needs to import the account without being told the derivation path. A photo
-    of this code reveals every address of the account, past and future.
+    of the frames reveals every address of the account, past and future.
     """
-    payload = f"[{fingerprint}/{purpose}'/0'/{account}']{xpub}"
-    if len(payload) > QR_CAPACITY:
-        raise ValueError(f"payload is {len(payload)} bytes, over the {QR_CAPACITY}-byte QR capacity")
-    return payload
+    return f"[{fingerprint}/{purpose}'/0'/{account}']{xpub}"
+
+
+def bbqr_frames(text):
+    """The BBQr frames (github.com/coinkite/BBQr) the device shows for `text`.
+
+    Each is "B$", "2" for uncompressed base32, "U" for text, the frame count
+    and the frame's index from zero in two base36 digits each, then its share
+    of the text. Every share but the last is a whole number of 5-byte groups,
+    so that a reader can decode each frame on its own.
+    """
+    data = text.encode("ascii")
+    largest = (BBQR_FRAME_CHARS - BBQR_HEADER_CHARS) // 8 * 5
+    count = max(1, -(-len(data) // largest))
+    if count >= 36 ** 2:
+        raise ValueError(f"{len(data)} bytes need more frames than BBQr can number")
+    share = -(-(len(data) // count) // 5) * 5
+    frames = []
+    for index in range(count):
+        chunk = data[index * share:(index + 1) * share if index + 1 < count else None]
+        numbers = "".join(BASE36[n // 36] + BASE36[n % 36] for n in (count, index))
+        frames.append("B$2U" + numbers + base64.b32encode(chunk).decode().rstrip("="))
+    return frames
 
 
 """bip-0380.mediawiki's own reference charsets and generator, transcribed
@@ -350,7 +373,11 @@ def inspect(args):
     print(f"[{fingerprint}/49'/0'/{args.account}'] (ypub): {accounts['49y']}")
     print(f"[{fingerprint}/84'/0'/{args.account}'] (zpub): {accounts['84z']}")
     for purpose in PURPOSES:
-        print(f"qr {purpose}: {account_qr_payload(fingerprint, purpose, accounts[purpose], args.account)}")
+        payload = account_qr_payload(fingerprint, purpose, accounts[purpose], args.account)
+        print(f"qr {purpose}: {payload}")
+        frames = bbqr_frames(payload)
+        for number, frame in enumerate(frames, start=1):
+            print(f"qr {purpose} {number}/{len(frames)}: {frame}")
     for purpose in PURPOSES:
         print(f"m/{purpose}'/0'/{args.account}'/{chain}/{args.index}: {addrs[purpose]}")
     for purpose in PURPOSES:

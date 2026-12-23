@@ -1006,18 +1006,46 @@ static bool bbqr_parts_are_sound(void)
     return reassembled_len == len && memcmp(reassembled, payload, len) == 0;
 }
 
-/* Every value the QR screen offers must encode. The account key payload is
- * the longest the device ever shows, and with a three-digit account it lands
- * right at the encoder's 134-byte ceiling. */
+/* The account key QR frame by frame: the four tests/test_origo_verify.py holds
+ * tools/origo_verify.py to, so the two implementations cannot drift apart. */
+static bool account_key_frames_match_the_verifier(void)
+{
+    static const char* const expected[] = {
+        "B$2U0400LM3TGYZVMRQTAYJPHA2COLZQE4XTAJ25PBYHKYRWINQXIV3ENFNGS33E",
+        "B$2U0401NVKWKVCEOA4EYVBVN5ZDQ3TNMJFU4Y3VPF3HUN2XPFVXGVSGNNFUENCS",
+        "B$2U0402JB3UGRBTLB4XK5SQIVRHM4KBKFMTG4SBKBZWQV3DJVGG6UBSMZGUMTKL",
+        "B$2U0403JBIEUNC2MVNFQWKWKVUEY5RRKZGXE2SQIM3VAVZWKY",
+    };
+    char payload[160];
+    (void)snprintf(payload, sizeof(payload), "[73c5da0a/84'/0'/0']%s", expected_xpub84);
+    const size_t parts = seedtool_bbqr_part_count(strlen(payload), seedtool_render_qr_alphanumeric_capacity(3));
+    CHECK(parts == sizeof(expected) / sizeof(expected[0]));
+    for (size_t i = 0; i < parts; ++i) {
+        char frame[128];
+        CHECK(seedtool_bbqr_part((const uint8_t*)payload, strlen(payload), '2', 'U', i, parts, frame, sizeof(frame)));
+        CHECK(strcmp(frame, expected[i]) == 0);
+    }
+    return true;
+}
+
+/* Every frame of the longest values the animated QR shows must draw: a key and
+ * a nested SegWit descriptor, both with a three-digit account. */
 static bool account_key_qr_fits(void)
 {
-    for (size_t i = 0; i < 2; ++i) {
-        char payload[160];
-        const unsigned purpose = i ? 86 : 84;
-        (void)snprintf(payload, sizeof(payload), "[73c5da0a/%u'/0'/%u']%s", purpose, SEEDTOOL_MAX_ACCOUNT_INDEX,
-            i ? expected_xpub86 : expected_xpub84);
-        CHECK(strlen(payload) <= 134);
-        CHECK(seedtool_render_qr("BIP84 account key", payload, SEEDTOOL_NAV_BACK));
+    static const char* const formats[]
+        = { "[73c5da0a/84'/0'/%u']%s", "sh(wpkh([73c5da0a/49'/0'/%u']%s/<0;1>/*))#qqqqqqqq" };
+    for (size_t f = 0; f < sizeof(formats) / sizeof(formats[0]); ++f) {
+        char payload[192];
+        const int len
+            = snprintf(payload, sizeof(payload), formats[f], (unsigned)SEEDTOOL_MAX_ACCOUNT_INDEX, expected_xpub84);
+        CHECK(len > 0 && (size_t)len < sizeof(payload));
+        const size_t parts = seedtool_bbqr_part_count((size_t)len, seedtool_render_qr_alphanumeric_capacity(3));
+        CHECK(parts == 4);
+        for (size_t i = 0; i < parts; ++i) {
+            char frame[128];
+            CHECK(seedtool_bbqr_part((const uint8_t*)payload, (size_t)len, '2', 'U', i, parts, frame, sizeof(frame)));
+            CHECK(seedtool_render_qr("BIP84 xpub 1/4", frame, SEEDTOOL_NAV_BACK));
+        }
     }
     return true;
 }
@@ -1092,6 +1120,7 @@ int main(void)
         TEST(grouped_lines_clear_the_edges),
         TEST(nav_chrome_bands_do_not_collide),
         TEST(bbqr_parts_are_sound),
+        TEST(account_key_frames_match_the_verifier),
         TEST(account_key_qr_fits),
         TEST(vectors_page_losslessly),
         TEST(remaining_screens_render),
