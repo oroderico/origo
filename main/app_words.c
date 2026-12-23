@@ -540,7 +540,9 @@ bool enter_address_ending(const bool bech32, char output[ADDRESS_ENDING_LEN + 1]
     static const char* const page_names[PASSPHRASE_PAGES] = { "abc", "ABC", "123", "#+=" };
 
     size_t used = strlen(output), page = 0;
-    size_t selected = seedtool_layout_center(passphrase_layout(pages[0]));
+    /* An ending kept from the last search comes back complete, on Accept. */
+    size_t selected = used == ADDRESS_ENDING_LEN ? layout_key_index(passphrase_layout(pages[0]), SEEDTOOL_KEY_ACCEPT)
+                                                 : seedtool_layout_center(passphrase_layout(pages[0]));
     for (;;) {
         const char* const layout = passphrase_layout(pages[page]);
         const size_t keys = seedtool_layout_keys(layout);
@@ -552,9 +554,7 @@ bool enter_address_ending(const bool bech32, char output[ADDRESS_ENDING_LEN + 1]
                 || (key == SEEDTOOL_KEY_ACCEPT ? used == ADDRESS_ENDING_LEN
                                                : used < ADDRESS_ENDING_LEN && key != ' ' && strchr(alphabet, key));
         }
-        /* With the ending complete, the cursor goes to Accept. */
-        selected = used == ADDRESS_ENDING_LEN ? layout_key_index(layout, SEEDTOOL_KEY_ACCEPT)
-                                              : nearest_enabled(enabled, keys, selected);
+        selected = nearest_enabled(enabled, keys, selected);
         char title[40];
         (void)snprintf(title, sizeof(title), "Last %u %s %u/%u", (unsigned)ADDRESS_ENDING_LEN,
             page_names[pages[page]], (unsigned)used, (unsigned)ADDRESS_ENDING_LEN);
@@ -587,6 +587,11 @@ bool enter_address_ending(const bool bech32, char output[ADDRESS_ENDING_LEN + 1]
         } else if (used < ADDRESS_ENDING_LEN) {
             output[used++] = pressed;
             output[used] = '\0';
+            /* The last character takes the cursor to Accept, once: from there
+             * it moves freely, so the ending can still be corrected. */
+            if (used == ADDRESS_ENDING_LEN) {
+                selected = layout_key_index(layout, SEEDTOOL_KEY_ACCEPT);
+            }
         }
     }
 }

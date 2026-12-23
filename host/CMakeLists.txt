@@ -118,6 +118,8 @@ target_link_libraries(origo-replay PRIVATE wally_host m)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME replay_quiz
     COMMAND Python3::Interpreter "${ORIGO_ROOT}/tests/replay_quiz.py" $<TARGET_FILE:origo-replay>)
+add_test(NAME replay_find
+    COMMAND Python3::Interpreter "${ORIGO_ROOT}/tests/replay_find.py" $<TARGET_FILE:origo-replay>)
 
 # The simulator runs the firmware's app against an SDL window. The tests above
 # do not need it, so a machine without SDL still builds and runs them.
