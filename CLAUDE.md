@@ -64,15 +64,16 @@ write it. Try to break the change, not only read the diff. Run the tests on the
 commit under review and walk the flow it touches, including going back, a
 timeout, and both 12 and 24 words. Check the seed path, the wiping and the docs.
 
-Post the result as a PR comment that starts with `Review (Claude)` and names the
-commit. Order findings by impact, each with file, line, how to trigger it and
-what happens. If there are none, say what was tested and what was not. A PR with
-an open finding is not merged until the maintainer decides. Claude reviewing
-Claude is not an independent review; never describe it as one.
+Show the result to the maintainer and post it only with their yes, as a PR
+comment that starts with `Review` and names the commit. Order findings by
+impact, each with file, line, how to trigger it and what happens. If there are
+none, say what was tested and what was not. A PR with an open finding is not
+merged until the maintainer decides. Claude reviewing Claude is not an
+independent review; never describe it as one.
 
 ## Attribution
 
 Claude is not credited as author, co-author, contributor or reviewer: no
 `Co-Authored-By` line for an AI, no "Generated with" footer. Commit with the git
-identity already configured. The `Review (Claude)` label above says who checked;
-it is not a credit.
+identity already configured. Issues, PRs and their comments do not sign as
+Claude either.
