@@ -150,9 +150,24 @@ class App:
         self.moves += key
         if key in "st" or self.screen["kind"] not in CURSOR_KINDS:
             self._log()
+        self._send(key)
+
+    def _send(self, key):
         self.process.stdin.write(key)
         self.process.stdin.flush()
         self._read()
+
+    def idle(self, timeouts=1):
+        """Nobody presses anything until the session warning. A screen that
+        redraws every second is one line here, not one for each second."""
+        assert not self.ended, "the app has restarted"
+        self.moves += "t" * timeouts
+        self._log()
+        for _ in range(timeouts):
+            assert self.screen["title"] != "Session timeout", "the session warning came early"
+            self._send("t")
+            assert not self.ended, "the app restarted without a warning"
+        self.on("Session timeout")
 
     def _log(self):
         self.lines.append(f"{squeeze(self.moves):<5} {describe(self.screen)}")
@@ -626,6 +641,183 @@ def find_address(app):
     same("address", app.screen["text"], address)
 
 
+def back_new_seed(app):
+    """Steps back through a new seed, 12 words from a D20. Past the first
+    word, each lands one stage before with what was entered still there."""
+    words, (made, loose) = LEGAL.split(), bits_of(LEGAL)
+
+    def word_is(position):
+        app.on(f"Word {position}/11", "text")
+        same("word", app.screen["lines"][1].split()[1], words[position - 1])
+
+    def roll(position):
+        bits = made[position - 1]
+        for face in (int(bits[:4], 2) + 1, int(bits[4:8], 2) + 1, 2 * int(bits[8:], 2) + 1):
+            app.on(f"Word {position}/11, roll", "value")
+            app.value(face)
+        word_is(position)
+
+    app.press("t")
+    app.choose("Origo", "New Seed", "From entropy", "D20 dice", "12 words")
+    app.accept("D20 dice")
+    # The first roll of all: the intro, then each menu.
+    app.on("Word 1/11, roll 1/3")
+    app.value(BACKSPACE)
+    for title in ("D20 dice", "Seed length", "Entropy source", "New Seed"):
+        app.back(title)
+    app.choose("Origo", "New Seed", "From entropy", "D20 dice", "12 words")
+    app.accept("D20 dice")
+    roll(1)
+    # Asked whether to roll it again, and no.
+    app.back("Word 1/11")
+    app.back("Roll word 1 again?")
+    word_is(1)
+    app.accept("Word 1/11")
+    # The first roll of a later word: the word before it, as it was.
+    app.on("Word 2/11, roll 1/3")
+    app.value(BACKSPACE)
+    word_is(1)
+    app.accept("Word 1/11")
+    for position in range(2, 12):
+        roll(position)
+        app.accept(f"Word {position}/11")
+    app.back("Check the rolls")
+    word_is(11)
+    app.accept("Word 11/11")
+    same("reviewed words", unnumbered(app.read("Check the rolls")), " ".join(words[:-1]))
+    app.accept("Check the rolls")
+    app.on("Final bits 1/7", "tally")
+    app.press("s")
+    app.accept("Check the rolls")
+    app.flips("Final bits", loose)
+    app.accept("BIP39 words")
+    app.back("Confirm backup")
+    same("mnemonic", unnumbered(app.read("BIP39 words")), LEGAL)
+    app.accept("BIP39 words")
+    app.accept("Confirm backup")
+    # The quiz: its first word, then its second.
+    app.on("Word 2/12", "keyboard")
+    app.key(BACKSPACE)
+    app.accept("Confirm backup")
+    app.word(words[1])
+    app.on("Word 5/12", "keyboard")
+    app.key(BACKSPACE)
+    app.on("Word 2/12", "keyboard")
+    for position in (2, 5, 8, 11, 12):
+        app.on(f"Word {position}/12")
+        app.word(words[position - 1])
+    app.back("Backup confirmed")
+    wallet_is(app, LEGAL)
+
+
+def back_restore(app):
+    """Steps back through a restore: 12 words by their letters, then by their
+    numbers."""
+    words, numbers = LEGAL.split(), verify.word_numbers(LEGAL)
+    app.press("t")
+    app.choose("Origo", "Restore Seed", "12 words", "Type the letters")
+    app.on("Word 1/12", "keyboard")
+    app.key(BACKSPACE)
+    app.choose("Restore mnemonic", "12 words")
+    app.back("Word entry")
+    app.back("Restore mnemonic")
+    app.choose("Origo", "Restore Seed", "12 words", "Type the letters")
+    app.word(words[0])
+    # A later word: the one before it, to be typed again.
+    app.on("Word 2/12", "keyboard")
+    app.key(BACKSPACE)
+    for position, word in enumerate(words, 1):
+        app.on(f"Word {position}/12")
+        app.word(word)
+    # The review: how the words are entered.
+    app.back("Review words")
+    app.choose("Word entry", "Enter word numbers")
+    for position, number in enumerate(numbers, 1):
+        app.on(f"Word {position}/12")
+        app.word_number(number)
+    # The verdict: the review, and a word opened there and left as it was.
+    app.accept("Review words")
+    app.back("Checksum valid")
+    same("reviewed words", unnumbered(app.screen["items"]), LEGAL)
+    app.choose("Review words", "04. year")
+    app.on("Word 4/12", "digits")
+    app.value(BACKSPACE)
+    same("reviewed words", unnumbered(app.screen["items"]), LEGAL)
+    app.accept("Review words")
+    app.accept("Checksum valid")
+    wallet_is(app, LEGAL)
+
+
+def back_checksum(app):
+    """Steps back through a checksum completion: 23 words by their numbers and
+    three flips."""
+    words, loose = VOID.split(), bits_of(VOID)[1]
+    numbers = verify.word_numbers(VOID)
+    app.press("t")
+    app.choose("Origo", "New Seed", "Complete checksum", "23 words + 3 coins", "Enter word numbers")
+    app.on("Word 1/23", "digits")
+    app.value(BACKSPACE)
+    app.choose("Complete checksum", "23 words + 3 coins")
+    app.back("Word entry")
+    app.back("Complete checksum")
+    app.choose("New Seed", "Complete checksum", "23 words + 3 coins", "Enter word numbers")
+    # A number finished by its fourth digit: that digit again.
+    assert numbers[0] > 999
+    for digit in str(numbers[0]):
+        app.value(digit)
+    app.back("Word 1/23")
+    app.on("Word 1/23", "digits")
+    same("digits kept", app.screen["text"][: app.screen["active"]], str(numbers[0])[:3])
+    app.value(str(numbers[0])[3])
+    app.accept("Word 1/23")
+    app.on("Word 2/23", "digits")
+    app.value(BACKSPACE)
+    for position, number in enumerate(numbers[:-1], 1):
+        app.on(f"Word {position}/23", "digits")
+        app.word_number(number)
+    # The first flip: the words.
+    app.on("Coin flip 1/3")
+    app.press("s")
+    same("words", unnumbered(app.screen["items"]), " ".join(words[:-1]))
+    app.accept("Review words")
+    app.flips("Coin flip", loose)
+    # The result: the last flip, with the ones before it.
+    app.back("Completed mnemonic")
+    app.on("Coin flip 3/3")
+    app.flips("Coin flip", loose[-1])
+    same("mnemonic", "".join(app.read("Completed mnemonic")).replace(" ", ""), VOID.replace(" ", ""))
+    app.accept("Completed mnemonic")
+    wallet_is(app, VOID)
+
+
+def session_timeout(app):
+    """Ten minutes with no press warn. Any button then returns to the same
+    screen and does nothing else; silence restarts, on a screen with words."""
+
+    def stays(key, timeouts=1):
+        before = app.screen
+        app.idle(timeouts)
+        app.press(key)
+        assert app.screen == before, f"after the warning the app shows: {describe(app.screen)}"
+
+    open_wallet(app, LEGAL)
+    for key in "pns":
+        stays(key)
+    app.choose("Wallet @", "Extended public key", "xpub")
+    app.read("[")
+    app.accept("[")
+    app.accept("QR export")
+    # The animated code wakes every second, so its ten minutes are counted.
+    stays("s", 600)
+    app.back("BIP84 xpub")
+    app.back("Extended public key")
+    app.choose("Wallet @", "Backup", "Words")
+    stays("s")
+    app.idle()
+    app.press("t")
+    same("end", app.ended, "restart")
+
+
 def backup(app):
     """Every view of the backup, then the wallet erased."""
     words, numbers = LEGAL.split(), verify.word_numbers(LEGAL)
@@ -669,6 +861,10 @@ FLOWS = {
     "addresses": addresses,
     "find-address": find_address,
     "backup": backup,
+    "back-new-seed": back_new_seed,
+    "back-restore": back_restore,
+    "back-checksum": back_checksum,
+    "session-timeout": session_timeout,
 }
 
 
