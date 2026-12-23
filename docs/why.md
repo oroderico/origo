@@ -51,18 +51,42 @@ simulate](build.md) and [Verifying Origo](verify.md) describe each.
 
 ## Why
 
-On 30 July 2026, attackers began draining Coldcard wallets: an initial wave
-took 1,196 addresses (about $70.2M) in 41 minutes, with further waves
-bringing the publicly reported total to roughly $88.6M across some 4,585
-addresses. The root cause, per Coinkite's disclosure and public reporting,
-was a firmware regression dating to March 2021: a misconfigured build flag
-had silently routed seed generation on Mk3, Mk4, Q and early Mk5 units to
-MicroPython's Yasmarang fallback PRNG — seeded only from the chip's unique ID
-and timer state — instead of the STM32's hardware RNG, producing roughly 72
-bits of real entropy where 128 were assumed. It went unnoticed for over five
-years. Coinkite's fix, shipped the next day, cannot repair a seed already
-generated on the flawed firmware: every affected owner has to generate a new
-one and move their funds.
+In late July 2026, attackers began draining wallets whose seeds had been
+generated on Coldcard devices. The cause was a firmware integration error
+dating to March 2021. A macro meant to leave out MicroPython's own RNG driver
+was set to zero, but a guard checked only that it was defined, so seed
+generation on Mk2, Mk3, Mk4, Mk5 and Q reached MicroPython's Yasmarang
+software generator instead of the STM32's hardware RNG ([Coinkite's
+postmortem](https://blog.coinkite.com/reports/coldcard-seed-generation-incident-postmortem-2026-11-23.pdf),
+23 November 2026; [Block's
+analysis](https://engineering.block.xyz/blog/predictable-rng-fallback-and-32-bit-reseed-in-coldcard-firmware),
+30 July 2026).
+
+| Seed generated on | Coinkite's estimate | Block's upper bound | Block, timers and call history known |
+|---|---|---|---|
+| Mk2, Mk3 (v4 before 4.2.0) | about 40 bits | under 2^40.7 | 2^0 |
+| Mk4, Mk5, Q (before the fix) | about 72 bits | under 2^73.3 | at most 2^32 |
+
+The target was 128 bits. Coinkite calls its figures internal estimates and
+says the 72-bit one has not been independently established. Block's bounds
+assume the chip's ID is known and, for Mk2 and Mk3, the RNG call history too.
+They are loose ceilings, not security levels, and Block had not tested
+exploitability in full. The newer models do better because they mix in 32 bits
+derived from the secure elements.
+
+Galaxy Research's Alex Thorn
+[counted](https://x.com/intangiblecoins/status/2091852664388600079) 1,789.28
+BTC taken from 8,865 addresses as of 24 August 2026, about $114.7M at the time
+of the thefts. Coinkite's postmortem says no public total has been
+established.
+
+The error went unnoticed for over five years. Coinkite published fixed
+firmware on 31 July, the day after identifying it. An update cannot repair a
+seed already generated: [Coinkite's
+advisory](https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/)
+tells affected owners to generate a new one and move their funds, except where
+at least 50 fair, independent, private dice rolls were added when the seed was
+created, and the words shown after them were used.
 
 Origo exists to make that class of bug structurally impossible rather than
 merely unlikely. There is no RNG-to-seed code path for a misconfigured build
@@ -71,7 +95,6 @@ human recorded by hand — dice, coins or tickets — and the device RNG plays n
 part in it. Every method packs what was recorded straight into the entropy, a
 word at a time, with no hash in between, so each word can be checked against
 a printed table with no device at all; [Entropy](entropy.md) describes them.
-A firmware regression that silently swapped the entropy source behind
-a device owner's back, the same shape of bug that cost Coldcard users tens of
-millions of dollars, has nothing to act on here: stub the RNG out entirely
-and Origo generates the identical mnemonic.
+A firmware regression that silently swapped the entropy source behind a device
+owner's back, the same shape of bug as Coldcard's, has nothing to act on here:
+stub the RNG out entirely and Origo generates the identical mnemonic.

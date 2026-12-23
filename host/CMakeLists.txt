@@ -148,6 +148,8 @@ endforeach()
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME replay_quiz
     COMMAND Python3::Interpreter "${ORIGO_ROOT}/tests/replay_quiz.py" $<TARGET_FILE:origo-replay>)
+add_test(NAME replay_find
+    COMMAND Python3::Interpreter "${ORIGO_ROOT}/tests/replay_find.py" $<TARGET_FILE:origo-replay>)
 add_test(NAME replay_flows
     COMMAND Python3::Interpreter "${ORIGO_ROOT}/tests/replay_flows.py" $<TARGET_FILE:origo-screens>)
 add_test(NAME replay_random
