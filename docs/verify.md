@@ -25,8 +25,8 @@ run at once. Each is the same arithmetic `complete` performs, entered from
 the coins, dice or tickets rather than from words already converted by hand.
 
 `inspect` prints the checksum verdict, one-based word numbers, the Compact
-SeedQR payload, master fingerprint, both account xpubs, the exact payload of
-both account key QR codes, both addresses and both output descriptors, so
+SeedQR payload, master fingerprint, the account xpubs, the text and every BBQr
+frame of each one's QR code, the addresses and the output descriptors, so
 every value the device can display has an independent second implementation to
 be compared against. `--change` derives the change branch instead of receive,
 so an address read off the device's Change list can be checked against the

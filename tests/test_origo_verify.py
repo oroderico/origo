@@ -1,3 +1,4 @@
+import base64
 import importlib.util
 from pathlib import Path
 import re
@@ -58,31 +59,55 @@ class SeedToolVerifierTests(unittest.TestCase):
             self.assertEqual(wl[verify.word_numbers(word)[0] - 1], word)
         self.assertEqual(verify.word_numbers("abandon zoo"), [1, 2048])
 
-    def test_account_qr_payload_fits_the_encoder(self):
-        # The device pins its QR encoder to version 6. A payload one byte over
-        # capacity does not degrade: nothing is drawn at all.
+    @staticmethod
+    def join_frames(frames):
+        """What a BBQr reader makes of `frames`: each decoded on its own."""
+        return b"".join(
+            base64.b32decode(frame[8:] + "=" * (-len(frame[8:]) % 8)) for frame in frames
+        ).decode("ascii")
+
+    def test_account_qr_frames_match_the_device(self):
         _, _, accounts = verify.addresses(self.MNEMONIC, "", 0)
-        for purpose in (84, 86):
+        for purpose in verify.PURPOSES:
             payload = verify.account_qr_payload("73c5da0a", purpose, accounts[purpose])
             self.assertEqual(payload, f"[73c5da0a/{purpose}'/0'/0']{accounts[purpose]}")
-            self.assertLessEqual(len(payload), verify.QR_CAPACITY)
-        with self.assertRaisesRegex(ValueError, "capacity"):
-            verify.account_qr_payload("73c5da0a", 84, "x" * verify.QR_CAPACITY)
+            self.assertEqual(self.join_frames(verify.bbqr_frames(payload)), payload)
+        # tests/test_render.c holds the firmware's encoder to these same four.
+        self.assertEqual(
+            verify.bbqr_frames(verify.account_qr_payload("73c5da0a", 84, accounts[84])),
+            [
+                "B$2U0400LM3TGYZVMRQTAYJPHA2COLZQE4XTAJ25PBYHKYRWINQXIV3ENFNGS33E",
+                "B$2U0401NVKWKVCEOA4EYVBVN5ZDQ3TNMJFU4Y3VPF3HUN2XPFVXGVSGNNFUENCS",
+                "B$2U0402JB3UGRBTLB4XK5SQIVRHM4KBKFMTG4SBKBZWQV3DJVGG6UBSMZGUMTKL",
+                "B$2U0403JBIEUNC2MVNFQWKWKVUEY5RRKZGXE2SQIM3VAVZWKY",
+            ],
+        )
 
-    def test_account_index_changes_derivation_and_still_fits_the_qr(self):
+    def test_bbqr_frames_stay_within_the_version_the_device_draws(self):
+        # 77 is what a version 3 code holds, so raising the device's cap
+        # changes how many frames a value takes and has to change this too.
+        self.assertEqual(re.findall(r"#define BBQR_FRAME_MAX_VERSION (\d+)", app_source()), ["3"])
+        for length in range(1, 201):
+            text = ("0123456789abcdef" * 13)[:length]
+            frames = verify.bbqr_frames(text)
+            self.assertEqual(self.join_frames(frames), text)
+            self.assertLessEqual(max(map(len, frames)), verify.BBQR_FRAME_CHARS)
+        with self.assertRaisesRegex(ValueError, "more frames"):
+            verify.bbqr_frames("x" * 40 * 36 ** 2)
+
+    def test_account_index_changes_derivation_and_the_qr(self):
         # Mirrors the firmware's own account-index self-test: a different
         # account must give a different xpub (the parameter is actually
         # threaded into the derivation, not silently ignored), and the
-        # worst-case three-digit account still fits the same 134-byte
-        # encoder the plain account-0 payload does - it lands right at that
-        # ceiling rather than comfortably under it.
+        # worst-case three-digit account takes the same four frames the plain
+        # account-0 payload does.
         _, _, account_zero = verify.addresses(self.MNEMONIC, "", 0, account_index=0)
         _, _, account_one = verify.addresses(self.MNEMONIC, "", 0, account_index=1)
         self.assertNotEqual(account_zero[84], account_one[84])
         fingerprint, _, accounts_max = verify.addresses(self.MNEMONIC, "", 0, account_index=999)
         payload = verify.account_qr_payload(fingerprint, 84, accounts_max[84], account=999)
         self.assertEqual(payload, f"[{fingerprint}/84'/0'/999']{accounts_max[84]}")
-        self.assertLessEqual(len(payload), verify.QR_CAPACITY)
+        self.assertEqual(len(verify.bbqr_frames(payload)), 4)
 
     def test_descriptor_checksum_matches_bip380_vector(self):
         # bip-0380.mediawiki's own published example, not a vector this
@@ -747,11 +772,9 @@ class SeedToolVerifierTests(unittest.TestCase):
         # LOCK_VERSION used to pin the encoder to a single fixed version; that
         # was deliberately removed (git history: "Fix D6 roll count display
         # and draw Compact SeedQR at its true size") so Compact SeedQR draws
-        # at the smallest version its own entropy needs instead of always at
-        # the size the larger account-key QR requires - unlocking it costs
+        # at the smallest version its own entropy needs - unlocking it costs
         # under 2 KiB of flash. Firmware and simulator must agree on *not*
-        # locking it, and on the same upper bound (QR_VERSION), since that
-        # bound is still what makes the account-key payload fit at all.
+        # locking it, and on the same upper bound (QR_VERSION).
         root = Path(__file__).parents[1]
         firmware = (root / "main/CMakeLists.txt").read_text()
         host = (root / "host/CMakeLists.txt").read_text()
@@ -761,7 +784,6 @@ class SeedToolVerifierTests(unittest.TestCase):
         self.assertNotIn("LOCK_VERSION", host)
         max_version = re.findall(r"#define QR_VERSION (\d+)", render)
         self.assertEqual(max_version, ["6"])
-        self.assertGreaterEqual(verify.QR_CAPACITY, 131)
 
     def test_bip84_and_bip86_published_vectors(self):
         fingerprint, addresses, accounts = verify.addresses(self.MNEMONIC, "", 0)
