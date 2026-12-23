@@ -1,0 +1,25 @@
+start tn3s23ns5nsnsns8ns4nsns5ns5ns6ns5nss9nsns8nsns8nss4ns5ns8nsns8ns5ns9ns6ns7ns3ns23ns5nsnsns8ns4nsns5ns5ns6ns5nss9n4s
+t     Wallet @b8688df1 | [Backup] | Extended public key | Derivation
+p     Session timeout | Secrets will be erased | in 60 seconds | Press any button to stay
+t     Wallet @b8688df1 | [Backup] | Extended public key | Derivation
+n     Session timeout | Secrets will be erased | in 60 seconds | Press any button to stay
+t     Wallet @b8688df1 | [Backup] | Extended public key | Derivation
+s     Session timeout | Secrets will be erased | in 60 seconds | Press any button to stay
+ns    Wallet @b8688df1 | Backup | [Extended public key] | Derivation
+s     Extended public key | < | [xpub] | zpub | Descriptor
+n     [b8688df1/84'/0'/0'] | < | xpub6DNfJehqF1LUs9kwa | qDu12Ajpz9psYVtbGhTykQ | o1CYdkkqV2vAyR4DiWXST | 1/2 | next
+n     [b8688df1/84'/0'/0'] | < | TDujWHzVy1AtV6ENGKWg | wbLWqa4wXMZR4ZmdpRj | QBG5EgTV | 2/2 | next
+s     [b8688df1/84'/0'/0'] | < | TDujWHzVy1AtV6ENGKWg | wbLWqa4wXMZR4ZmdpRj | QBG5EgTV | 2/2 | [next]
+n     QR export | [<] | Account key included | A photo reveals every address | ok
+s     QR export | < | Account key included | A photo reveals every address | [ok]
+600t  BIP84 xpub 1/4 | [<] | sun | QR code | B$2U0400LNRDQNRYHBSGMMJPHA2COLZQE4XTAJ25PBYHKYRWIRHGMSTFNBYUMMKM
+s     Session timeout | Secrets will be erased | in 60 seconds | Press any button to stay
+s     BIP84 xpub 1/4 | [<] | sun | QR code | B$2U0400LNRDQNRYHBSGMMJPHA2COLZQE4XTAJ25PBYHKYRWIRHGMSTFNBYUMMKM
+3ns   Extended public key | [<] | xpub | zpub | Descriptor
+5ns   Wallet @b8688df1 | [Backup] | Extended public key | Derivation
+s     Backup | < | [Words] | Numbers | Stackbit 1248
+t     BIP39 words | < | 01. legal | 02. winner | 03. thank | 04. year | 1/3
+s     Session timeout | Secrets will be erased | in 60 seconds | Press any button to stay
+t     BIP39 words | < | 01. legal | 02. winner | 03. thank | 04. year | 1/3
+t     Session timeout | Secrets will be erased | in 60 seconds | Press any button to stay
+      restart

@@ -1,0 +1,15 @@
+start tn3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s12n3s10n4s
+3ns   Wallet @73c5da0a | Extended public key | Derivation | [Addresses]
+nns   Addresses | < | Receive | Change | [Find by ending]
+20ns  Last 6 abc 0/6 | - | [j]
+5ns   Last 6 abc 1/6 | j | [p]
+10ns  Last 6 abc 2/6 | jp | [z]
+10ns  Last 6 abc 3/6 | jpz | [j]
+13ns  Last 6 abc 4/6 | jpzj | [x]
+15ns  Last 6 abc 5/6 | jpzjx | [m]
+s     Last 6 abc 6/6 | jpzjxm | [OK]
+t     Find ...jpzjxm | Native SegWit, account 0 | Indices 0 to 999 | BOTH stops the search | 0/1000
+t     Find ...jpzjxm | Native SegWit, account 0 | Indices 0 to 999 | BOTH stops the search | 10/1000
+t     Find ...jpzjxm | Native SegWit, account 0 | Indices 0 to 999 | BOTH stops the search | 20/1000
+s     Found | < | Change, index 23 | Compare the whole address | [ok]
+      m/84'/0'/0'/1/23 | [<] | sun | QR code and address | bc1q0m2fsjmmvlwegclljlttmdun9376m8pqjpzjxm

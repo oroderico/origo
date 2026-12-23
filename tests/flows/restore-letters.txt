@@ -1,0 +1,55 @@
+t     splash
+ns    Origo | New Seed | [Restore Seed] | Settings
+s     Restore mnemonic | < | [12 words] | 24 words
+s     Word entry | < | [Type the letters] | Enter word numbers
+23ns  Word 1/12 | - | [l]
+5ns   Word 1/12 | l | [e]
+ns    Word 1/12 | le | [g]
+ns    Word 1/12  leg | < | leg | [legal] | legend
+8ns   Word 2/12 | - | [w]
+4ns   Word 2/12 | w | [i]
+ns    Word 2/12 | wi | [n]
+5ns   Word 2/12  win | < | wing | wink | [winner]
+5ns   Word 3/12 | - | [t]
+6ns   Word 3/12 | t | [h]
+5ns   Word 3/12 | th | [a]
+s     Word 3/12  tha | < | [thank] | that
+9ns   Word 4/12 | - | [y]
+s     Word 4/12  y | < | [yard] | year | yellow
+8ns   Word 5/12 | - | [w]
+ns    Word 5/12 | w | [a]
+8ns   Word 5/12 | wa | [v]
+s     Word 5/12  wav | < | [wave]
+4ns   Word 6/12 | - | [s]
+5ns   Word 6/12 | s | [a]
+8ns   Word 6/12 | sa | [u]
+ns    Word 6/12  sau | < | sauce | [sausage]
+8ns   Word 7/12 | - | [w]
+5ns   Word 7/12 | w | [o]
+9ns   Word 7/12  wo | < | world | worry | [worth]
+6ns   Word 8/12 | - | [u]
+7ns   Word 8/12 | u | [s]
+3ns   Word 8/12  us | < | use | used | [useful]
+23ns  Word 9/12 | - | [l]
+5ns   Word 9/12 | l | [e]
+ns    Word 9/12 | le | [g]
+ns    Word 9/12  leg | < | leg | [legal] | legend
+8ns   Word 10/12 | - | [w]
+4ns   Word 10/12 | w | [i]
+ns    Word 10/12 | wi | [n]
+5ns   Word 10/12  win | < | wing | wink | [winner]
+5ns   Word 11/12 | - | [t]
+6ns   Word 11/12 | t | [h]
+5ns   Word 11/12 | th | [a]
+s     Word 11/12  tha | < | [thank] | that
+11ns  Word 12/12 | - | [a]
+s     Word 12/12  a | < | [above] | address | agent
+5ns   Review words | < | 02. winner | 03. thank | [04. yard] | ok
+9ns   Word 4/12 | - | [y]
+ns    Word 4/12  y | < | yard | [year] | yellow
+8ns   Review - fix a word | < | 10. winner | 11. thank | [12. above] | (ok)
+9ns   Word 12/12 | - | [y]
+s     Word 12/12  y | < | [yellow]
+ns    Review words | < | 10. winner | 11. thank | 12. yellow | [ok]
+s     Checksum valid | < | BIP39 English | Derivation unlocked | [ok]
+      Wallet @b8688df1 | [Backup] | Extended public key | Derivation

@@ -1,0 +1,198 @@
+t     splash
+s     Origo | [New Seed] | Restore Seed | Settings
+s     New Seed | < | [From entropy] | Complete checksum
+3ns   Entropy source | < | D20 dice | Coin flips | [SeedPicker tickets]
+ns    Seed length | < | 12 words | [24 words]
+s     SeedPicker tickets | < | 23 draws needed | Put each ticket back | [ok]
+nns   Ticket, word 1/23 | - | [3]
+11ns  Ticket, word 1/23 | 3 | [4]
+nns   Ticket, word 1/23 | 34 | [2]
+s     Ticket, word 1/23 | 342 | [OK]
+pps   T342 die, word 1/23 | [3] | 0/256
+s     Draw a new ticket | [<] | T342 + 3 is past 2048 | Put this one back
+nns   Ticket, word 1/23 | - | [3]
+ns    Ticket, word 1/23 | 3 | [2]
+6ns   Ticket, word 1/23 | 32 | [8]
+s     Ticket, word 1/23 | 328 | [OK]
+pps   T328 die, word 1/23 | [3] | 0/256
+s     Word 1/23 | < | T328 + die 3 | 1965  void | [ok]
+9ns   Ticket, word 2/23 | - | [6]
+4ns   Ticket, word 2/23 | 6 | [2]
+s     Ticket, word 2/23 | 62 | [OK]
+pps   T62 die, word 2/23 | [3] | 11/256
+s     Word 2/23 | < | T62 + die 3 | 0369  come | [ok]
+6ns   Ticket, word 3/23 | - | [9]
+4ns   Ticket, word 3/23 | 9 | [5]
+s     Ticket, word 3/23 | 95 | [OK]
+ps    T95 die, word 3/23 | [2] | 22/256
+s     Word 3/23 | < | T95 + die 2 | 0566  effort | [ok]
+3ns   Ticket, word 4/23 | - | [2]
+6ns   Ticket, word 4/23 | 2 | [8]
+11ns  Ticket, word 4/23 | 28 | [9]
+s     Ticket, word 4/23 | 289 | [OK]
+5ps   T289 die, word 4/23 | [6] | 33/256
+s     Word 4/23 | < | T289 + die 6 | 1734  suffer | [ok]
+ns    Ticket, word 5/23 | - | [4]
+s     Ticket, word 5/23 | 4 | [4]
+s     Ticket, word 5/23 | 44 | [OK]
+4ps   T44 die, word 5/23 | [5] | 44/256
+s     Word 5/23 | < | T44 + die 5 | 0263  camp | [ok]
+3ns   Ticket, word 6/23 | - | [2]
+5ns   Ticket, word 6/23 | 2 | [9]
+7ns   Ticket, word 6/23 | 29 | [2]
+s     Ticket, word 6/23 | 292 | [OK]
+3ps   T292 die, word 6/23 | [4] | 55/256
+s     Word 6/23 | < | T292 + die 4 | 1750  survey | [ok]
+nns   Ticket, word 7/23 | - | [3]
+s     Ticket, word 7/23 | 3 | [3]
+5ns   Ticket, word 7/23 | 33 | [0]
+s     Ticket, word 7/23 | 330 | [OK]
+4ps   T330 die, word 7/23 | [5] | 66/256
+s     Word 7/23 | < | T330 + die 5 | 1979  warrior | [ok]
+4ns   Ticket, word 8/23 | - | [1]
+9ns   Ticket, word 8/23 | 1 | [4]
+nns   Ticket, word 8/23 | 14 | [2]
+s     Ticket, word 8/23 | 142 | [OK]
+5ps   T142 die, word 8/23 | [6] | 77/256
+s     Word 8/23 | < | T142 + die 6 | 0852  heavy | [ok]
+3ns   Ticket, word 9/23 | - | [2]
+8ns   Ticket, word 9/23 | 2 | [6]
+ns    Ticket, word 9/23 | 26 | [5]
+s     Ticket, word 9/23 | 265 | [OK]
+4ps   T265 die, word 9/23 | [5] | 88/256
+s     Word 9/23 | < | T265 + die 5 | 1589  shoot | [ok]
+3ns   Ticket, word 10/23 | - | [2]
+s     Ticket, word 10/23 | 2 | [2]
+6ns   Ticket, word 10/23 | 22 | [8]
+s     Ticket, word 10/23 | 228 | [OK]
+3ps   T228 die, word 10/23 | [4] | 99/256
+s     Word 10/23 | < | T228 + die 4 | 1366  primary | [ok]
+9ns   Ticket, word 11/23 | - | [6]
+8ns   Ticket, word 11/23 | 6 | [0]
+s     Ticket, word 11/23 | 60 | [OK]
+pps   T60 die, word 11/23 | [3] | 110/256
+s     Word 11/23 | < | T60 + die 3 | 0357  clutch | [ok]
+8ns   Ticket, word 12/23 | - | [7]
+6ns   Ticket, word 12/23 | 7 | [1]
+s     Ticket, word 12/23 | 71 | [OK]
+4ps   T71 die, word 12/23 | [5] | 121/256
+s     Word 12/23 | < | T71 + die 5 | 0425  crush | [ok]
+3ns   Ticket, word 13/23 | - | [2]
+4ns   Ticket, word 13/23 | 2 | [0]
+3ns   Ticket, word 13/23 | 20 | [7]
+s     Ticket, word 13/23 | 207 | [OK]
+5ps   T207 die, word 13/23 | [6] | 132/256
+s     Word 13/23 | < | T207 + die 6 | 1242  open | [ok]
+4ns   Ticket, word 14/23 | - | [1]
+s     Ticket, word 14/23 | 1 | [1]
+nns   Ticket, word 14/23 | 11 | [OK]
+pps   T11 die, word 14/23 | [3] | 143/256
+s     Word 14/23 | < | T11 + die 3 | 0063  amazing | [ok]
+3ns   Ticket, word 15/23 | - | [2]
+9ns   Ticket, word 15/23 | 2 | [5]
+8ns   Ticket, word 15/23 | 25 | [9]
+s     Ticket, word 15/23 | 259 | [OK]
+s     T259 die, word 15/23 | [1] | 154/256
+s     Word 15/23 | < | T259 + die 1 | 1549  screen | [ok]
+3ns   Ticket, word 16/23 | - | [2]
+ns    Ticket, word 16/23 | 2 | [1]
+8ns   Ticket, word 16/23 | 21 | [5]
+s     Ticket, word 16/23 | 215 | [OK]
+5ps   T215 die, word 16/23 | [6] | 165/256
+s     Word 16/23 | < | T215 + die 6 | 1290  patrol | [ok]
+4ns   Ticket, word 17/23 | - | [1]
+10ns  Ticket, word 17/23 | 1 | [3]
+7ns   Ticket, word 17/23 | 13 | [8]
+s     Ticket, word 17/23 | 138 | [OK]
+ps    T138 die, word 17/23 | [2] | 176/256
+s     Word 17/23 | < | T138 + die 2 | 0824  group | [ok]
+3ns   Ticket, word 18/23 | - | [2]
+7ns   Ticket, word 18/23 | 2 | [7]
+11ns  Ticket, word 18/23 | 27 | [8]
+s     Ticket, word 18/23 | 278 | [OK]
+4ps   T278 die, word 18/23 | [5] | 187/256
+s     Word 18/23 | < | T278 + die 5 | 1667  space | [ok]
+3ns   Ticket, word 19/23 | - | [2]
+s     Ticket, word 19/23 | 2 | [2]
+10ns  Ticket, word 19/23 | 22 | [4]
+s     Ticket, word 19/23 | 224 | [OK]
+s     T224 die, word 19/23 | [1] | 198/256
+s     Word 19/23 | < | T224 + die 1 | 1339  point | [ok]
+3ns   Ticket, word 20/23 | - | [2]
+5ns   Ticket, word 20/23 | 2 | [9]
+ns    Ticket, word 20/23 | 29 | [8]
+s     Ticket, word 20/23 | 298 | [OK]
+ps    T298 die, word 20/23 | [2] | 209/256
+s     Word 20/23 | < | T298 + die 2 | 1784  ten | [ok]
+4ns   Ticket, word 21/23 | - | [1]
+3ns   Ticket, word 21/23 | 1 | [0]
+3ns   Ticket, word 21/23 | 10 | [7]
+s     Ticket, word 21/23 | 107 | [OK]
+pps   T107 die, word 21/23 | [3] | 220/256
+s     Word 21/23 | < | T107 + die 3 | 0639  exist | [ok]
+3ns   Ticket, word 22/23 | - | [2]
+7ns   Ticket, word 22/23 | 2 | [7]
+4ns   Ticket, word 22/23 | 27 | [3]
+s     Ticket, word 22/23 | 273 | [OK]
+pps   T273 die, word 22/23 | [3] | 231/256
+s     Word 22/23 | < | T273 + die 3 | 1635  slush | [ok]
+4ns   Ticket, word 23/23 | - | [1]
+8ns   Ticket, word 23/23 | 1 | [5]
+9ns   Ticket, word 23/23 | 15 | [8]
+s     Ticket, word 23/23 | 158 | [OK]
+3ps   T158 die, word 23/23 | [4] | 242/256
+s     Word 23/23 | < | T158 + die 4 | 0946  involve | [ok]
+n     Check the draws | < | 01. T328+3 void | 02. T62+3 come | 03. T95+2 effort | 04. T289+6 suffer | 1/6 | ok
+n     Check the draws | < | 05. T44+5 camp | 06. T292+4 survey | 07. T330+5 warrior | 08. T142+6 heavy | 2/6 | ok
+n     Check the draws | < | 09. T265+5 shoot | 10. T228+4 primary | 11. T60+3 clutch | 12. T71+5 crush | 3/6 | ok
+n     Check the draws | < | 13. T207+6 open | 14. T11+3 amazing | 15. T259+1 screen | 16. T215+6 patrol | 4/6 | ok
+n     Check the draws | < | 17. T138+2 group | 18. T278+5 space | 19. T224+1 point | 20. T298+2 ten | 5/6 | ok
+n     Check the draws | < | 21. T107+3 exist | 22. T273+3 slush | 23. T158+4 involve | 6/6 | ok
+s     Check the draws | < | 21. T107+3 exist | 22. T273+3 slush | 23. T158+4 involve | 6/6 | [ok]
+p     Final bits 1/3 | Heads (up)   Tails (down) | BOTH undoes the last flip | 253/256
+p     Final bits 2/3 | Heads (up)   Tails (down) | 1 | BOTH undoes the last flip | 254/256
+p     Final bits 3/3 | Heads (up)   Tails (down) | 11 | BOTH undoes the last flip | 255/256
+n     BIP39 words | < | 01. void | 02. come | 03. effort | 04. suffer | 1/6 | ok
+n     BIP39 words | < | 05. camp | 06. survey | 07. warrior | 08. heavy | 2/6 | ok
+n     BIP39 words | < | 09. shoot | 10. primary | 11. clutch | 12. crush | 3/6 | ok
+n     BIP39 words | < | 13. open | 14. amazing | 15. screen | 16. patrol | 4/6 | ok
+n     BIP39 words | < | 17. group | 18. space | 19. point | 20. ten | 5/6 | ok
+n     BIP39 words | < | 21. exist | 22. slush | 23. involve | 24. unfold | 6/6 | ok
+s     BIP39 words | < | 21. exist | 22. slush | 23. involve | 24. unfold | 6/6 | [ok]
+s     Confirm backup | < | Retype 9 of the 24 words | Have your backup ready | [ok]
+14ns  Word 2/24 | - | [c]
+4ns   Word 2/24 | c | [o]
+15ns  Word 2/24 | co | [m]
+ns    Word 2/24  com | < | combine | [come] | comfort
+14ns  Word 5/24 | - | [c]
+9ns   Word 5/24 | c | [a]
+5ns   Word 5/24 | ca | [m]
+ns    Word 5/24  cam | < | camera | [camp]
+19ns  Word 8/24 | - | [h]
+6ns   Word 8/24 | h | [e]
+6ns   Word 8/24 | he | [a]
+3ns   Word 8/24  hea | < | health | heart | [heavy]
+14ns  Word 11/24 | - | [c]
+3ns   Word 11/24 | c | [l]
+ns    Word 11/24 | cl | [u]
+3ns   Word 11/24  clu | < | clump | cluster | [clutch]
+12ns  Word 14/24 | - | [a]
+9ns   Word 14/24 | a | [m]
+ns    Word 14/24  am | < | amateur | [amazing] | among
+18ns  Word 17/24 | - | [g]
+4ns   Word 17/24 | g | [r]
+5ns   Word 17/24 | gr | [o]
+ns    Word 17/24  gro | < | grocery | [group] | grow
+5ns   Word 20/24 | - | [t]
+5ns   Word 20/24 | t | [e]
+3ns   Word 20/24  te | < | team | tell | [ten]
+20ns  Word 23/24 | - | [i]
+3ns   Word 23/24 | i | [n]
+5ns   Word 23/24 | in | [v]
+nns   Word 23/24  inv | < | invest | invite | [involve]
+6ns   Word 24/24 | - | [u]
+4ns   Word 24/24 | u | [n]
+8ns   Word 24/24 | un | [f]
+ns    Word 24/24  unf | < | unfair | [unfold]
+s     Backup confirmed | [<] | Words matched
+      Wallet @f57f296d | [Backup] | Extended public key | Derivation

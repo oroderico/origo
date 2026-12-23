@@ -6,6 +6,10 @@
  *
  *   origo-replay <keys> [dir]    p = previous, n = next, s = select, t = timeout
  *
+ * With "-" for the keys they are read from stdin one at a time, and "wait" is
+ * printed each time the app is ready for the next, so that whoever sends them
+ * can choose each from what the screen shows.
+ *
  * With `dir`, every frame is also written there as NNNN.ppm, so a change to
  * what the screens show can be looked at rather than only detected.
  *
@@ -20,6 +24,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* NULL reads the keys from stdin. */
 static const char* script;
 static const char* frame_dir;
 static unsigned frame_count;
@@ -74,14 +79,29 @@ void seedtool_platform_init(void) { seedtool_display_init(); }
 
 uint64_t seedtool_platform_milliseconds(void) { return clock_ms; }
 
+/* The next key of the script, or 0 when there are no more. */
+static char next_key(void)
+{
+    if (script) {
+        return *script ? *script++ : '\0';
+    }
+    puts("wait");
+    (void)fflush(stdout);
+    const int key = getchar();
+    if (key != EOF && !strchr("pnst", key)) {
+        fprintf(stderr, "not a key: %d\n", key);
+        exit(2);
+    }
+    return key == EOF ? '\0' : (char)key;
+}
+
 seedtool_key_t seedtool_platform_wait_key(const uint32_t timeout_ms)
 {
-    const char key = *script;
+    const char key = next_key();
     if (!key) {
         puts("end");
         exit(EXIT_SUCCESS);
     }
-    ++script;
     if (key == 't') {
         clock_ms += timeout_ms;
         return KEY_TIMEOUT;
@@ -107,11 +127,12 @@ _Noreturn void seedtool_platform_restart(void)
 
 int main(const int argc, char** argv)
 {
-    if (argc < 2 || argc > 3 || strspn(argv[1], "pnst") != strlen(argv[1])) {
-        fprintf(stderr, "usage: %s <keys: p n s t> [frame dir]\n", argv[0]);
+    const bool from_stdin = argc > 1 && strcmp(argv[1], "-") == 0;
+    if (argc < 2 || argc > 3 || (!from_stdin && strspn(argv[1], "pnst") != strlen(argv[1]))) {
+        fprintf(stderr, "usage: %s <keys: p n s t, or - for stdin> [frame dir]\n", argv[0]);
         return 2;
     }
-    script = argv[1];
+    script = from_stdin ? NULL : argv[1];
     frame_dir = argc == 3 ? argv[2] : NULL;
     seedtool_run();
     return 0;

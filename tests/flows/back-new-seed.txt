@@ -1,0 +1,125 @@
+t     splash
+s     Origo | [New Seed] | Restore Seed | Settings
+s     New Seed | < | [From entropy] | Complete checksum
+ns    Entropy source | < | D6 dice | [D20 dice] | Coin flips
+s     Seed length | < | [12 words] | 24 words
+s     D20 dice | < | Only 1 to 16 count | Roll 17 to 20 again | [ok]
+16ps  Word 1/11, roll 1/3 | [backspace] | 0/128
+n     D20 dice | < | Only 1 to 16 count | Roll 17 to 20 again | [ok]
+s     D20 dice | [<] | Only 1 to 16 count | Roll 17 to 20 again | ok
+nns   Seed length | [<] | 12 words | 24 words
+3ns   Entropy source | [<] | D20 dice | Coin flips | SeedPicker tickets
+nns   New Seed | [<] | From entropy | Complete checksum
+s     Origo | [New Seed] | Restore Seed | Settings
+s     New Seed | < | [From entropy] | Complete checksum
+ns    Entropy source | < | D6 dice | [D20 dice] | Coin flips
+s     Seed length | < | [12 words] | 24 words
+s     D20 dice | < | Only 1 to 16 count | Roll 17 to 20 again | [ok]
+7ps   Word 1/11, roll 1/3 | [8] | 0/128
+15ps  Word 1/11, roll 2/3 | [16] | 4/128
+6ps   Word 1/11, roll 3/3 | [7] | 8/128
+n     Word 1/11 | < | 8, 16, 7 | 1020  legal | [ok]
+s     Word 1/11 | [<] | 8, 16, 7 | 1020  legal | ok
+s     Roll word 1 again? | [<] | 1020  legal | These rolls are lost | ok
+s     Word 1/11 | < | 8, 16, 7 | 1020  legal | [ok]
+16ps  Word 2/11, roll 1/3 | [backspace] | 11/128
+s     Word 1/11 | < | 8, 16, 7 | 1020  legal | [ok]
+15ps  Word 2/11, roll 1/3 | [16] | 11/128
+11ps  Word 2/11, roll 2/3 | [12] | 15/128
+14ps  Word 2/11, roll 3/3 | [15] | 19/128
+s     Word 2/11 | < | 16, 12, 15 | 2016  winner | [ok]
+13ps  Word 3/11, roll 1/3 | [14] | 22/128
+15ps  Word 3/11, roll 2/3 | [16] | 26/128
+12ps  Word 3/11, roll 3/3 | [13] | 30/128
+s     Word 3/11 | < | 14, 16, 13 | 1791  thank | [ok]
+15ps  Word 4/11, roll 1/3 | [16] | 33/128
+14ps  Word 4/11, roll 2/3 | [15] | 37/128
+14ps  Word 4/11, roll 3/3 | [15] | 41/128
+s     Word 4/11 | < | 16, 15, 15 | 2040  year | [ok]
+15ps  Word 5/11, roll 1/3 | [16] | 44/128
+7ps   Word 5/11, roll 2/3 | [8] | 48/128
+14ps  Word 5/11, roll 3/3 | [15] | 52/128
+s     Word 5/11 | < | 16, 8, 15 | 1984  wave | [ok]
+11ps  Word 6/11, roll 1/3 | [12] | 55/128
+15ps  Word 6/11, roll 2/3 | [16] | 59/128
+10ps  Word 6/11, roll 3/3 | [11] | 63/128
+s     Word 6/11 | < | 12, 16, 11 | 1534  sausage | [ok]
+15ps  Word 7/11, roll 1/3 | [16] | 66/128
+13ps  Word 7/11, roll 2/3 | [14] | 70/128
+14ps  Word 7/11, roll 3/3 | [15] | 74/128
+s     Word 7/11 | < | 16, 14, 15 | 2032  worth | [ok]
+14ps  Word 8/11, roll 1/3 | [15] | 77/128
+15ps  Word 8/11, roll 2/3 | [16] | 81/128
+14ps  Word 8/11, roll 3/3 | [15] | 85/128
+s     Word 8/11 | < | 15, 16, 15 | 1920  useful | [ok]
+7ps   Word 9/11, roll 1/3 | [8] | 88/128
+15ps  Word 9/11, roll 2/3 | [16] | 92/128
+6ps   Word 9/11, roll 3/3 | [7] | 96/128
+s     Word 9/11 | < | 8, 16, 7 | 1020  legal | [ok]
+15ps  Word 10/11, roll 1/3 | [16] | 99/128
+11ps  Word 10/11, roll 2/3 | [12] | 103/128
+14ps  Word 10/11, roll 3/3 | [15] | 107/128
+s     Word 10/11 | < | 16, 12, 15 | 2016  winner | [ok]
+13ps  Word 11/11, roll 1/3 | [14] | 110/128
+15ps  Word 11/11, roll 2/3 | [16] | 114/128
+12ps  Word 11/11, roll 3/3 | [13] | 118/128
+s     Word 11/11 | < | 14, 16, 13 | 1791  thank | [ok]
+n     Check the rolls | < | 01. 8,16,7 legal | 02. 16,12,15 winner | 03. 14,16,13 thank | 04. 16,15,15 year | 1/3 | ok
+n     Check the rolls | < | 05. 16,8,15 wave | 06. 12,16,11 sausage | 07. 16,14,15 worth | 08. 15,16,15 useful | 2/3 | ok
+n     Check the rolls | < | 09. 8,16,7 legal | 10. 16,12,15 winner | 11. 14,16,13 thank | 3/3 | ok
+n     Check the rolls | < | 09. 8,16,7 legal | 10. 16,12,15 winner | 11. 14,16,13 thank | 3/3 | [ok]
+s     Check the rolls | [<] | 01. 8,16,7 legal | 02. 16,12,15 winner | 03. 14,16,13 thank | 04. 16,15,15 year | 1/3 | ok
+s     Word 11/11 | < | 14, 16, 13 | 1791  thank | [ok]
+n     Check the rolls | < | 01. 8,16,7 legal | 02. 16,12,15 winner | 03. 14,16,13 thank | 04. 16,15,15 year | 1/3 | ok
+n     Check the rolls | < | 05. 16,8,15 wave | 06. 12,16,11 sausage | 07. 16,14,15 worth | 08. 15,16,15 useful | 2/3 | ok
+n     Check the rolls | < | 09. 8,16,7 legal | 10. 16,12,15 winner | 11. 14,16,13 thank | 3/3 | ok
+s     Check the rolls | < | 09. 8,16,7 legal | 10. 16,12,15 winner | 11. 14,16,13 thank | 3/3 | [ok]
+s     Final bits 1/7 | Heads (up)   Tails (down) | BOTH undoes the last flip | 121/128
+n     Check the rolls | < | 01. 8,16,7 legal | 02. 16,12,15 winner | 03. 14,16,13 thank | 04. 16,15,15 year | 1/3 | ok
+n     Check the rolls | < | 05. 16,8,15 wave | 06. 12,16,11 sausage | 07. 16,14,15 worth | 08. 15,16,15 useful | 2/3 | ok
+n     Check the rolls | < | 09. 8,16,7 legal | 10. 16,12,15 winner | 11. 14,16,13 thank | 3/3 | ok
+s     Check the rolls | < | 09. 8,16,7 legal | 10. 16,12,15 winner | 11. 14,16,13 thank | 3/3 | [ok]
+p     Final bits 1/7 | Heads (up)   Tails (down) | BOTH undoes the last flip | 121/128
+p     Final bits 2/7 | Heads (up)   Tails (down) | 1 | BOTH undoes the last flip | 122/128
+p     Final bits 3/7 | Heads (up)   Tails (down) | 11 | BOTH undoes the last flip | 123/128
+p     Final bits 4/7 | Heads (up)   Tails (down) | 111 | BOTH undoes the last flip | 124/128
+p     Final bits 5/7 | Heads (up)   Tails (down) | 1111 | BOTH undoes the last flip | 125/128
+p     Final bits 6/7 | Heads (up)   Tails (down) | 11111 | BOTH undoes the last flip | 126/128
+p     Final bits 7/7 | Heads (up)   Tails (down) | 111111 | BOTH undoes the last flip | 127/128
+n     BIP39 words | < | 01. legal | 02. winner | 03. thank | 04. year | 1/3 | ok
+n     BIP39 words | < | 05. wave | 06. sausage | 07. worth | 08. useful | 2/3 | ok
+n     BIP39 words | < | 09. legal | 10. winner | 11. thank | 12. yellow | 3/3 | ok
+s     BIP39 words | < | 09. legal | 10. winner | 11. thank | 12. yellow | 3/3 | [ok]
+n     Confirm backup | < | Retype 5 of the 12 words | Have your backup ready | [ok]
+s     Confirm backup | [<] | Retype 5 of the 12 words | Have your backup ready | ok
+n     BIP39 words | < | 01. legal | 02. winner | 03. thank | 04. year | 1/3 | ok
+n     BIP39 words | < | 05. wave | 06. sausage | 07. worth | 08. useful | 2/3 | ok
+n     BIP39 words | < | 09. legal | 10. winner | 11. thank | 12. yellow | 3/3 | ok
+s     BIP39 words | < | 09. legal | 10. winner | 11. thank | 12. yellow | 3/3 | [ok]
+s     Confirm backup | < | Retype 5 of the 12 words | Have your backup ready | [ok]
+11ns  Word 2/12 | - | [backspace]
+s     Confirm backup | < | Retype 5 of the 12 words | Have your backup ready | [ok]
+8ns   Word 2/12 | - | [w]
+4ns   Word 2/12 | w | [i]
+ns    Word 2/12 | wi | [n]
+5ns   Word 2/12  win | < | wing | wink | [winner]
+11ns  Word 5/12 | - | [backspace]
+8ns   Word 2/12 | - | [w]
+4ns   Word 2/12 | w | [i]
+ns    Word 2/12 | wi | [n]
+5ns   Word 2/12  win | < | wing | wink | [winner]
+8ns   Word 5/12 | - | [w]
+ns    Word 5/12 | w | [a]
+8ns   Word 5/12 | wa | [v]
+s     Word 5/12  wav | < | [wave]
+6ns   Word 8/12 | - | [u]
+7ns   Word 8/12 | u | [s]
+3ns   Word 8/12  us | < | use | used | [useful]
+5ns   Word 11/12 | - | [t]
+6ns   Word 11/12 | t | [h]
+5ns   Word 11/12 | th | [a]
+s     Word 11/12  tha | < | [thank] | that
+9ns   Word 12/12 | - | [y]
+nns   Word 12/12  y | < | yard | year | [yellow]
+s     Backup confirmed | [<] | Words matched
+      Wallet @b8688df1 | [Backup] | Extended public key | Derivation
