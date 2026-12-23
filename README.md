@@ -30,8 +30,8 @@ ROM bootloader for power and flashing.
 
 - **Makes a seed** of 12 or 24 words from D6 or D20 dice, coin flips or
   [SeedPicker](docs/entropy.md#seedpicker-tickets)'s paper tickets, one word at
-  a time, with no hash in between: every word can be checked against a printed
-  table as it is made.
+  a time, with no hash in between: every word but the last, which carries the
+  checksum, can be checked against a printed table as it is made.
 - **Finishes a checksum** for 11 or 23 words you already have, with 7 or 3 coin
   flips.
 - **Restores and checks** a mnemonic, typed as letters or as word numbers. Only
@@ -62,6 +62,12 @@ ROM bootloader for power and flashing.
   unrelated decoder.
 - **Leaves nothing behind.** Every screen holding seed material wipes it when
   left, and an idle session restarts the device.
+
+**What still has to be trusted.** Paper can check every word you rolled, flipped
+or drew except the last. That one, and every fingerprint, account key and address,
+is only as honest as the firmware showing it: an altered build could show a wrong
+one, so recompute them offline with a second implementation, such as
+`tools/origo_verify.py`, before funding an address.
 
 What it cannot protect against, such as biased dice, a compromised display or
 someone with the board in hand, is set out in [Safety boundaries](docs/safety.md).
