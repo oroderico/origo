@@ -14,6 +14,7 @@ import sys
 from replay_quiz import WALLET_12, last_frame
 
 ENDING, WRONG = "306fyu", "306fyq"
+DIGITS_LAST = "fyu306"
 
 # From the wallet to Find by ending: Addresses, then its third row.
 FIND = WALLET_12 + "nnns" + "nn"
@@ -89,6 +90,7 @@ def main():
         "a wrong ending is corrected and found":
             shows(Entry().type(WRONG).press(BACKSPACE).type(ENDING[-1]), "st") == found,
         "a full ending is deleted and the screen left": shows(Entry().type(ENDING).leave()) == left,
+        "an ending completed on the digit page too": shows(Entry().type(DIGITS_LAST).leave()) == left,
         "after a hit the ending is still there": shows(typed, HIT) == full,
         "after a hit the screen can be left": shows(Entry().type(ENDING).then(HIT).leave()) == left,
         "after a miss the ending is corrected and found":
