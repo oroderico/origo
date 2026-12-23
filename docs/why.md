@@ -69,9 +69,10 @@ analysis](https://engineering.block.xyz/blog/predictable-rng-fallback-and-32-bit
 
 The target was 128 bits. Coinkite calls its figures internal estimates and
 says the 72-bit one has not been independently established. Block's bounds
-assume the chip's ID is known; it had not tested exploitability in full. The
-newer models do better because they mix in 32 bits derived from the secure
-elements.
+assume the chip's ID is known and, for Mk2 and Mk3, the RNG call history too.
+They are loose ceilings, not security levels, and Block had not tested
+exploitability in full. The newer models do better because they mix in 32 bits
+derived from the secure elements.
 
 Galaxy Research's Alex Thorn
 [counted](https://x.com/intangiblecoins/status/2091852664388600079) 1,789.28
@@ -84,7 +85,8 @@ firmware on 31 July, the day after identifying it. An update cannot repair a
 seed already generated: [Coinkite's
 advisory](https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/)
 tells affected owners to generate a new one and move their funds, except where
-at least 50 fair, independent, private dice rolls were added.
+at least 50 fair, independent, private dice rolls were added when the seed was
+created, and the words shown after them were used.
 
 Origo exists to make that class of bug structurally impossible rather than
 merely unlikely. There is no RNG-to-seed code path for a misconfigured build
