@@ -168,7 +168,7 @@ After the last word, a review lists every word with what made it, four to a
 page — `01. 4,2,1,3,3,2 spoon`, `01. T57+4 clerk` — to compare with the
 paper in one pass; its arrow returns to the last word. Then the loose coin
 flips, BIP39's checksum, and the finished mnemonic, read back and confirmed
-like any other.
+like any other; its arrow returns to the last of those flips.
 
 ## Complete checksum
 

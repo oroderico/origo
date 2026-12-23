@@ -395,24 +395,30 @@ static bool pick_words(const size_t words, const word_source_t* source, void* ru
             continue;
         }
 
-        /* The loose bits; backing out of the first returns to the review. */
-        const seedtool_tally_t tally = { .done = (unsigned)word_count * SEEDTOOL_WORD_BITS, .total = entropy_bits };
-        if (!flip_bits("Final bits", tail, tail_count, 0, &tally)) {
-            continue;
-        }
-
         for (size_t i = 0; i < word_count; ++i) {
             strcpy(picked[i], seedtool_word(indices[i]));
         }
         /* Checked, not assumed: a truncated prefix would be a wrong seed. */
         seedtool_require(join_words(picked, word_count, prefix, sizeof(prefix)));
 
-        if (seedtool_complete_checksum(prefix, tail, tail_count, completed, sizeof(completed)) != SEEDTOOL_OK) {
-            notice("Error", "Could not complete", "the mnemonic");
+        /* The loose bits and the mnemonic they finish. Backing out of the first
+         * flip returns to the review; backing off the mnemonic, to the last
+         * flip, with the words and every flip before it still in hand. */
+        const seedtool_tally_t tally = { .done = (unsigned)word_count * SEEDTOOL_WORD_BITS, .total = entropy_bits };
+        size_t from = 0;
+        bool finished = false;
+        while (!finished && flip_bits("Final bits", tail, tail_count, from, &tally)) {
+            if (seedtool_complete_checksum(prefix, tail, tail_count, completed, sizeof(completed)) != SEEDTOOL_OK) {
+                notice("Error", "Could not complete", "the mnemonic");
+                finished = true;
+            } else {
+                finished = review_backup_and_show_wallet(completed, words);
+            }
+            from = tail_count - 1;
+        }
+        if (finished) {
             break;
         }
-        review_backup_and_show_wallet(completed, words);
-        break;
     }
 
     seedtool_zero(indices, sizeof(indices));

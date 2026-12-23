@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Walk the backup quiz of a new seed in the real app, through origo-replay.
+"""Walk the end of a new seed in the real app, through origo-replay: its words,
+the way back from them and the backup quiz.
 
     python3 tests/replay_quiz.py path/to/origo-replay
 
@@ -25,19 +26,27 @@ ABOUT = AB + "nnns"
 WALLET_12 = "t" + "snss" + "ns" + "sssss" * 11 + "n" * 7 + "nns"
 
 
-def to_quiz(words):
-    """Keys from boot to the quiz's first word, for an all-tails seed."""
-    made, loose = (11, 7) if words == 12 else (23, 3)
-    pages = (made + 1) // 4
+LOOSE = {12: 7, 24: 3}
+
+
+def to_review(words):
+    """Keys from boot to the review of the words made, for an all-tails seed."""
     return (
         "tss" + "nns"  # New Seed, From entropy, Coin flips
         + ("s" if words == 12 else "ns") + "s"  # length, Start
-        + ("n" * 11 + "s") * made
-        + "n" * pages + "s"  # the review's pages, then its tick
-        + "n" * loose
-        + "n" * pages + "s"  # the word list's pages, then its tick
-        + "s"  # Start quiz
+        + ("n" * 11 + "s") * (words - 1)
     )
+
+
+def to_words(words):
+    """On to the finished mnemonic, by the review's pages, its tick and the
+    final flips."""
+    return to_review(words) + "n" * (words // 4) + "s" + "n" * LOOSE[words]
+
+
+def to_quiz(words):
+    """On to the quiz's first word, by the words' pages, their tick and Start."""
+    return to_words(words) + "n" * (words // 4) + "ss"
 
 
 def last_frame(replay, keys):
@@ -65,6 +74,19 @@ def main():
         "24 words: a wrong last word is refused": shows(to_quiz(24) + ABANDON * 9) == mismatch,
         "24 words: the first eight answers are accepted": shows(to_quiz(24) + ABANDON * 8) != mismatch,
     }
+    for words, loose in LOOSE.items():
+        finished = to_words(words)
+        back = finished + "ps"  # up to the arrow
+        checks |= {
+            f"{words} words: the arrow on the words returns to the last flip": shows(back) == shows(finished[:-1]),
+            f"{words} words: that flip again gives the same words": shows(back + "n") == shows(finished),
+            f"{words} words: the other face gives that run's words": shows(back + "p") == shows(finished[:-1] + "p"),
+            f"{words} words: undoing every flip returns to the review":
+                shows(back + "s" * loose) == shows(to_review(words)),
+        }
+    checks["12 words: the quiz still opens the wallet after a step back"] = (
+        shows(to_words(12) + "ps" + "n" + "nnnss" + ABANDON * 4 + ABOUT + "s") == wallet
+    )
     for name, passed in checks.items():
         print("ok  " if passed else "FAIL", name)
     return 0 if all(checks.values()) else 1
