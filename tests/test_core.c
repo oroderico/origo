@@ -288,7 +288,10 @@ static bool final_word_filter_is_exact(void)
         }
         for (uint16_t index = 0; index < SEEDTOOL_WORDLIST_LEN; ++index) {
             char full[SEEDTOOL_MAX_MNEMONIC_LEN + 1];
-            (void)snprintf(full, sizeof(full), "%s %s", prefix, seedtool_word(index));
+            const int length = snprintf(full, sizeof(full), "%s %s", prefix, seedtool_word(index));
+            if (length < 0 || (size_t)length >= sizeof(full)) {
+                return false;
+            }
             const bool valid = seedtool_validate_mnemonic(full, NULL) == SEEDTOOL_OK;
             if (valid != seedtool_wordset_has(&set, index)) {
                 return false;
